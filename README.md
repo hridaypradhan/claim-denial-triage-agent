@@ -62,6 +62,18 @@ model call fails, the output instead explains why specialist review is needed.
 
 See [Architecture](docs/architecture.md) for the technical component map.
 
+## Final branch and commits
+
+- **Final branch:** `main`
+- **Completed implementation and submitted-poster snapshot:**
+  [`ab95c1e`](https://github.com/hridaypradhan/claim-denial-triage-agent/commit/ab95c1e)
+- **Frozen evaluation commit:**
+  [`7b48ac307d3a8f9b70c54c9dbd76e682526ce624`](https://github.com/hridaypradhan/claim-denial-triage-agent/commit/7b48ac307d3a8f9b70c54c9dbd76e682526ce624)
+  (tag: `final-heldout-v1`)
+
+Commits after `ab95c1e` are documentation-only rubric clarifications; they do
+not alter the implementation, submitted poster, or reported evaluation.
+
 ## Final held-out evaluation
 
 The final experiment compared the frozen rule-based baseline with the hosted
@@ -214,10 +226,20 @@ running its modules directly.
 
 ## Team
 
-- Neha Kashyap — deterministic core and safety
-- Silas Sangmin — evidence and retrieval tools
-- Hriday Pradhan — agent runtime and hosted workflow
-- Sachin Kothandaraman — evaluation and observability
+The links below are representative evidence of each member's primary ownership.
+The work was integrated across shared contracts and reviewed at team boundaries;
+contribution quality and scope are not inferred from commit counts or lines of
+code.
+
+| Team member | GitHub username | Specific contributions | Supporting evidence |
+|---|---|---|---|
+| Neha Kashyap | [`nkashp`](https://github.com/nkashp) | Owned the deterministic core and safety boundaries: baseline routing, shared decision and output contracts, required-evidence checks, citation and verifier validation, drafting authorization, groundedness checks, final review-package assembly, fault injection, and end-to-end human-review safety auditing. | [Router PR #14](https://github.com/hridaypradhan/claim-denial-triage-agent/pull/14), [output package PR #16](https://github.com/hridaypradhan/claim-denial-triage-agent/pull/16), [safety validator PR #25](https://github.com/hridaypradhan/claim-denial-triage-agent/pull/25), [required-evidence safety PR #76](https://github.com/hridaypradhan/claim-denial-triage-agent/pull/76), [verifier validation PR #77](https://github.com/hridaypradhan/claim-denial-triage-agent/pull/77), [drafting validation PR #78](https://github.com/hridaypradhan/claim-denial-triage-agent/pull/78), [safety audit PR #91](https://github.com/hridaypradhan/claim-denial-triage-agent/pull/91), [`src/claim_agent/safety/`](src/claim_agent/safety/), and [`src/claim_agent/output/`](src/claim_agent/output/) |
+| Silas Sangmin | [`Silas281`](https://github.com/Silas281) | Owned the evidence layer and read-only retrieval tools: the versioned policy and encounter corpus, retrieval design and payer/procedure/date matching, BM25 ranking, encounter and eligibility retrieval, deadline and reference tools, stable passage identifiers and provenance, same-run evidence storage, citation resolution, and evidence-coverage tests. Also added the submitted poster to the repository. | [knowledge corpus PR #4](https://github.com/hridaypradhan/claim-denial-triage-agent/pull/4), [policy retrieval PR #18](https://github.com/hridaypradhan/claim-denial-triage-agent/pull/18), [encounter-note PR #22](https://github.com/hridaypradhan/claim-denial-triage-agent/pull/22), [same-run evidence PR #67](https://github.com/hridaypradhan/claim-denial-triage-agent/pull/67), [evidence coverage PR #75](https://github.com/hridaypradhan/claim-denial-triage-agent/pull/75), [deadline tool PR #79](https://github.com/hridaypradhan/claim-denial-triage-agent/pull/79), [eligibility tool PR #80](https://github.com/hridaypradhan/claim-denial-triage-agent/pull/80), [poster PR #103](https://github.com/hridaypradhan/claim-denial-triage-agent/pull/103), [`src/claim_agent/tools/`](src/claim_agent/tools/), and [`knowledge/`](knowledge/) |
+| Hriday Pradhan | [`hridaypradhan`](https://github.com/hridaypradhan) | Owned the bounded agent runtime and hosted-model workflow: provider-neutral model interfaces, the planning loop and state transitions, structured model actions, model/tool/step budgets, bounded retries and response repair, untrusted-evidence handling, canonical traces, Voyager/Beam configuration, hosted failure behavior, tool-less verification, grounded drafting orchestration, and integration of tool and safety boundaries. Led the development model-selection workflow and final repository documentation. | [pilot evaluation PR #43](https://github.com/hridaypradhan/claim-denial-triage-agent/pull/43), [hosted runtime PR #68](https://github.com/hridaypradhan/claim-denial-triage-agent/pull/68), [verification orchestration PR #81](https://github.com/hridaypradhan/claim-denial-triage-agent/pull/81), [safety-routing integration PR #82](https://github.com/hridaypradhan/claim-denial-triage-agent/pull/82), [drafting orchestration PR #83](https://github.com/hridaypradhan/claim-denial-triage-agent/pull/83), [tool authorization PR #90](https://github.com/hridaypradhan/claim-denial-triage-agent/pull/90), [documentation PR #102](https://github.com/hridaypradhan/claim-denial-triage-agent/pull/102), and [`src/claim_agent/agent/`](src/claim_agent/agent/) |
+| Sachin Kothandaraman | [`Sachin-Kothandaraman-del`](https://github.com/Sachin-Kothandaraman-del) | Owned evaluation and observability: synthetic development and held-out datasets, the annotation rubric and reviewed labels, pilot scoring, evaluation metrics and safety-error definitions, repeated-run and resumable final-experiment harnesses, frozen experiment configuration, execution of the verifier/drafter evaluation, and preservation of exact final results, failure records, hashes, and reproducibility evidence. | [Dataset A and pilot harness PR #32](https://github.com/hridaypradhan/claim-denial-triage-agent/pull/32), [final experiment harness PR #87](https://github.com/hridaypradhan/claim-denial-triage-agent/pull/87), [label freeze PR #92](https://github.com/hridaypradhan/claim-denial-triage-agent/pull/92), [final pipeline experiment PR #93](https://github.com/hridaypradhan/claim-denial-triage-agent/pull/93), [final-run completion PR #99](https://github.com/hridaypradhan/claim-denial-triage-agent/pull/99), [evidence preservation PR #100](https://github.com/hridaypradhan/claim-denial-triage-agent/pull/100), [results-integrity PR #101](https://github.com/hridaypradhan/claim-denial-triage-agent/pull/101), [`datasets/`](datasets/), and [`evaluation/`](evaluation/) |
+
+The detailed ownership boundaries, handoffs, and shared integration rules are
+documented in the [team development guide](docs/team-development-guide.md).
 
 Developed for the CSE 598 Agentic AI capstone at Arizona State University.
 
