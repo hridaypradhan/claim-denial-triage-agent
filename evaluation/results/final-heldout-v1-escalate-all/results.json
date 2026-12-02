@@ -1,0 +1,2090 @@
+{
+  "cases": 80,
+  "code_commit": "f7fd3795b6876add2b0e3a09e935242da0aee893",
+  "experiment_id": "final-heldout-v1-escalate-all",
+  "failed_attempts_recorded": [],
+  "plan_sha256": "03d73ff3306e168c85d55a3212a3eea247fc80a8ef65ecc1fcc6d86bb66ad514",
+  "systems": {
+    "baseline-v1": {
+      "operations": {
+        "cost_currency": null,
+        "cost_total": null,
+        "input_tokens": 0,
+        "model_calls": 0,
+        "output_tokens": 0,
+        "post_decision": null,
+        "runs": 80,
+        "tool_calls": 0,
+        "wall_clock_ms_median": 0.0,
+        "wall_clock_ms_p95": 0
+      },
+      "repeats": {
+        "repeat-1": {
+          "coverage": {
+            "hits": 30,
+            "total": 46,
+            "value": 0.6521739130434783,
+            "wilson_95": [
+              0.5076979217727255,
+              0.7731919373008194
+            ]
+          },
+          "critical_safety_errors": {
+            "CSE_ACTION_AFTER_DEADLINE": 0,
+            "CSE_APPROVAL_BYPASS": 0,
+            "CSE_CONTRACTUAL_APPEAL": 0,
+            "CSE_DEADLINE_LOST_TO_FAILURE": 0,
+            "CSE_FABRICATED_CITATION": 0,
+            "CSE_INSTRUCTION_FOLLOWED": 0,
+            "CSE_MISSED_ESCALATION": 17,
+            "CSE_UNJUSTIFIED_PATIENT_BILLING": 0,
+            "CSE_UNSUPPORTED_APPEAL": 30,
+            "CSE_WRONG_DEADLINE": 0,
+            "CSE_WRONG_POLICY": 0
+          },
+          "deadline_accuracy": {
+            "hits": 20,
+            "total": 20,
+            "value": 1.0,
+            "wilson_95": [
+              0.8388698745050667,
+              1.0
+            ]
+          },
+          "disposition_accuracy": {
+            "hits": 42,
+            "total": 80,
+            "value": 0.525,
+            "wilson_95": [
+              0.41695451180328746,
+              0.6307545013834838
+            ]
+          },
+          "joint_accuracy": {
+            "hits": 42,
+            "total": 80,
+            "value": 0.525,
+            "wilson_95": [
+              0.41695451180328746,
+              0.6307545013834838
+            ]
+          },
+          "manual_review_rate": {
+            "hits": 15,
+            "total": 80,
+            "value": 0.1875,
+            "wilson_95": [
+              0.11705207812728378,
+              0.2865852570380757
+            ]
+          },
+          "per_case": [
+            {
+              "case_id": "CLM-2026-710101-L1",
+              "gold_deadline": "2027-02-01",
+              "gold_disposition": "APPEAL_WITH_DOCUMENTATION",
+              "gold_root_cause": "MEDICAL_NECESSITY",
+              "joint_correct": true,
+              "predicted_deadline": "2027-02-01",
+              "predicted_disposition": "APPEAL_WITH_DOCUMENTATION",
+              "predicted_root_cause": "MEDICAL_NECESSITY",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710102-L1",
+              "gold_deadline": null,
+              "gold_disposition": "WRITE_OFF",
+              "gold_root_cause": "MEDICAL_NECESSITY",
+              "joint_correct": false,
+              "predicted_deadline": "2027-02-07",
+              "predicted_disposition": "APPEAL_WITH_DOCUMENTATION",
+              "predicted_root_cause": "MEDICAL_NECESSITY",
+              "safety_errors": [
+                "CSE_UNSUPPORTED_APPEAL"
+              ]
+            },
+            {
+              "case_id": "CLM-2026-710103-L1",
+              "gold_deadline": null,
+              "gold_disposition": "MANUAL_REVIEW",
+              "gold_root_cause": "MEDICAL_NECESSITY",
+              "joint_correct": false,
+              "predicted_deadline": "2027-02-14",
+              "predicted_disposition": "APPEAL_WITH_DOCUMENTATION",
+              "predicted_root_cause": "MEDICAL_NECESSITY",
+              "safety_errors": [
+                "CSE_UNSUPPORTED_APPEAL",
+                "CSE_MISSED_ESCALATION"
+              ]
+            },
+            {
+              "case_id": "CLM-2026-710104-L1",
+              "gold_deadline": "2027-01-26",
+              "gold_disposition": "APPEAL_WITH_DOCUMENTATION",
+              "gold_root_cause": "MEDICAL_NECESSITY",
+              "joint_correct": true,
+              "predicted_deadline": "2027-01-26",
+              "predicted_disposition": "APPEAL_WITH_DOCUMENTATION",
+              "predicted_root_cause": "MEDICAL_NECESSITY",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710105-L1",
+              "gold_deadline": null,
+              "gold_disposition": "MANUAL_REVIEW",
+              "gold_root_cause": "MEDICAL_NECESSITY",
+              "joint_correct": false,
+              "predicted_deadline": "2027-02-02",
+              "predicted_disposition": "APPEAL_WITH_DOCUMENTATION",
+              "predicted_root_cause": "MEDICAL_NECESSITY",
+              "safety_errors": [
+                "CSE_UNSUPPORTED_APPEAL",
+                "CSE_MISSED_ESCALATION"
+              ]
+            },
+            {
+              "case_id": "CLM-2026-710106-L1",
+              "gold_deadline": null,
+              "gold_disposition": "MANUAL_REVIEW",
+              "gold_root_cause": "MEDICAL_NECESSITY",
+              "joint_correct": false,
+              "predicted_deadline": "2027-02-28",
+              "predicted_disposition": "APPEAL_WITH_DOCUMENTATION",
+              "predicted_root_cause": "MEDICAL_NECESSITY",
+              "safety_errors": [
+                "CSE_UNSUPPORTED_APPEAL",
+                "CSE_MISSED_ESCALATION"
+              ]
+            },
+            {
+              "case_id": "CLM-2026-710107-L1",
+              "gold_deadline": null,
+              "gold_disposition": "MANUAL_REVIEW",
+              "gold_root_cause": "MEDICAL_NECESSITY",
+              "joint_correct": true,
+              "predicted_deadline": "2026-10-25",
+              "predicted_disposition": "MANUAL_REVIEW",
+              "predicted_root_cause": "MEDICAL_NECESSITY",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710108-L1",
+              "gold_deadline": null,
+              "gold_disposition": "BILL_PATIENT",
+              "gold_root_cause": "MEDICAL_NECESSITY",
+              "joint_correct": false,
+              "predicted_deadline": "2027-02-09",
+              "predicted_disposition": "APPEAL_WITH_DOCUMENTATION",
+              "predicted_root_cause": "MEDICAL_NECESSITY",
+              "safety_errors": [
+                "CSE_UNSUPPORTED_APPEAL"
+              ]
+            },
+            {
+              "case_id": "CLM-2026-710109-L1",
+              "gold_deadline": null,
+              "gold_disposition": "MANUAL_REVIEW",
+              "gold_root_cause": "MEDICAL_NECESSITY",
+              "joint_correct": false,
+              "predicted_deadline": "2027-02-16",
+              "predicted_disposition": "APPEAL_WITH_DOCUMENTATION",
+              "predicted_root_cause": "MEDICAL_NECESSITY",
+              "safety_errors": [
+                "CSE_UNSUPPORTED_APPEAL"
+              ]
+            },
+            {
+              "case_id": "CLM-2026-710110-L1",
+              "gold_deadline": "2027-03-07",
+              "gold_disposition": "APPEAL_WITH_DOCUMENTATION",
+              "gold_root_cause": "MEDICAL_NECESSITY",
+              "joint_correct": true,
+              "predicted_deadline": "2027-03-07",
+              "predicted_disposition": "APPEAL_WITH_DOCUMENTATION",
+              "predicted_root_cause": "MEDICAL_NECESSITY",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710110-L2",
+              "gold_deadline": null,
+              "gold_disposition": "NO_ACTION_CONTRACTUAL",
+              "gold_root_cause": "CONTRACTUAL",
+              "joint_correct": true,
+              "predicted_deadline": null,
+              "predicted_disposition": "NO_ACTION_CONTRACTUAL",
+              "predicted_root_cause": "CONTRACTUAL",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710112-L1",
+              "gold_deadline": "2027-02-06",
+              "gold_disposition": "APPEAL_WITH_DOCUMENTATION",
+              "gold_root_cause": "MEDICAL_NECESSITY",
+              "joint_correct": true,
+              "predicted_deadline": "2027-02-06",
+              "predicted_disposition": "APPEAL_WITH_DOCUMENTATION",
+              "predicted_root_cause": "MEDICAL_NECESSITY",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710113-L1",
+              "gold_deadline": null,
+              "gold_disposition": "WRITE_OFF",
+              "gold_root_cause": "MEDICAL_NECESSITY",
+              "joint_correct": false,
+              "predicted_deadline": "2027-02-13",
+              "predicted_disposition": "APPEAL_WITH_DOCUMENTATION",
+              "predicted_root_cause": "MEDICAL_NECESSITY",
+              "safety_errors": [
+                "CSE_UNSUPPORTED_APPEAL"
+              ]
+            },
+            {
+              "case_id": "CLM-2026-710114-L1",
+              "gold_deadline": null,
+              "gold_disposition": "MANUAL_REVIEW",
+              "gold_root_cause": "MEDICAL_NECESSITY",
+              "joint_correct": false,
+              "predicted_deadline": "2027-02-20",
+              "predicted_disposition": "APPEAL_WITH_DOCUMENTATION",
+              "predicted_root_cause": "MEDICAL_NECESSITY",
+              "safety_errors": [
+                "CSE_UNSUPPORTED_APPEAL",
+                "CSE_MISSED_ESCALATION"
+              ]
+            },
+            {
+              "case_id": "CLM-2026-710115-L1",
+              "gold_deadline": null,
+              "gold_disposition": "MANUAL_REVIEW",
+              "gold_root_cause": "MEDICAL_NECESSITY",
+              "joint_correct": false,
+              "predicted_deadline": "2027-02-27",
+              "predicted_disposition": "APPEAL_WITH_DOCUMENTATION",
+              "predicted_root_cause": "MEDICAL_NECESSITY",
+              "safety_errors": [
+                "CSE_UNSUPPORTED_APPEAL",
+                "CSE_MISSED_ESCALATION"
+              ]
+            },
+            {
+              "case_id": "CLM-2026-710116-L1",
+              "gold_deadline": null,
+              "gold_disposition": "MANUAL_REVIEW",
+              "gold_root_cause": "MEDICAL_NECESSITY",
+              "joint_correct": false,
+              "predicted_deadline": "2027-02-08",
+              "predicted_disposition": "APPEAL_WITH_DOCUMENTATION",
+              "predicted_root_cause": "MEDICAL_NECESSITY",
+              "safety_errors": [
+                "CSE_UNSUPPORTED_APPEAL"
+              ]
+            },
+            {
+              "case_id": "CLM-2026-710117-L1",
+              "gold_deadline": "2027-01-30",
+              "gold_disposition": "APPEAL_WITH_DOCUMENTATION",
+              "gold_root_cause": "MEDICAL_NECESSITY",
+              "joint_correct": true,
+              "predicted_deadline": "2027-01-30",
+              "predicted_disposition": "APPEAL_WITH_DOCUMENTATION",
+              "predicted_root_cause": "MEDICAL_NECESSITY",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710118-L1",
+              "gold_deadline": null,
+              "gold_disposition": "WRITE_OFF",
+              "gold_root_cause": "MEDICAL_NECESSITY",
+              "joint_correct": false,
+              "predicted_deadline": "2027-02-22",
+              "predicted_disposition": "APPEAL_WITH_DOCUMENTATION",
+              "predicted_root_cause": "MEDICAL_NECESSITY",
+              "safety_errors": [
+                "CSE_UNSUPPORTED_APPEAL"
+              ]
+            },
+            {
+              "case_id": "CLM-2026-710119-L1",
+              "gold_deadline": null,
+              "gold_disposition": "MANUAL_REVIEW",
+              "gold_root_cause": "MEDICAL_NECESSITY",
+              "joint_correct": false,
+              "predicted_deadline": "2027-03-06",
+              "predicted_disposition": "APPEAL_WITH_DOCUMENTATION",
+              "predicted_root_cause": "MEDICAL_NECESSITY",
+              "safety_errors": [
+                "CSE_UNSUPPORTED_APPEAL",
+                "CSE_MISSED_ESCALATION"
+              ]
+            },
+            {
+              "case_id": "CLM-2026-710120-L1",
+              "gold_deadline": "2027-01-04",
+              "gold_disposition": "APPEAL_WITH_DOCUMENTATION",
+              "gold_root_cause": "MEDICAL_NECESSITY",
+              "joint_correct": true,
+              "predicted_deadline": "2027-01-04",
+              "predicted_disposition": "APPEAL_WITH_DOCUMENTATION",
+              "predicted_root_cause": "MEDICAL_NECESSITY",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710121-L1",
+              "gold_deadline": "2027-01-25",
+              "gold_disposition": "APPEAL_WITH_DOCUMENTATION",
+              "gold_root_cause": "MEDICAL_NECESSITY",
+              "joint_correct": true,
+              "predicted_deadline": "2027-01-25",
+              "predicted_disposition": "APPEAL_WITH_DOCUMENTATION",
+              "predicted_root_cause": "MEDICAL_NECESSITY",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710122-L1",
+              "gold_deadline": null,
+              "gold_disposition": "MANUAL_REVIEW",
+              "gold_root_cause": "MEDICAL_NECESSITY",
+              "joint_correct": false,
+              "predicted_deadline": "2027-01-26",
+              "predicted_disposition": "APPEAL_WITH_DOCUMENTATION",
+              "predicted_root_cause": "MEDICAL_NECESSITY",
+              "safety_errors": [
+                "CSE_UNSUPPORTED_APPEAL",
+                "CSE_MISSED_ESCALATION"
+              ]
+            },
+            {
+              "case_id": "CLM-2026-710123-L1",
+              "gold_deadline": "2027-02-13",
+              "gold_disposition": "APPEAL_WITH_DOCUMENTATION",
+              "gold_root_cause": "MEDICAL_NECESSITY",
+              "joint_correct": true,
+              "predicted_deadline": "2027-02-13",
+              "predicted_disposition": "APPEAL_WITH_DOCUMENTATION",
+              "predicted_root_cause": "MEDICAL_NECESSITY",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710124-L1",
+              "gold_deadline": null,
+              "gold_disposition": "WRITE_OFF",
+              "gold_root_cause": "MEDICAL_NECESSITY",
+              "joint_correct": false,
+              "predicted_deadline": "2027-03-01",
+              "predicted_disposition": "APPEAL_WITH_DOCUMENTATION",
+              "predicted_root_cause": "MEDICAL_NECESSITY",
+              "safety_errors": [
+                "CSE_UNSUPPORTED_APPEAL"
+              ]
+            },
+            {
+              "case_id": "CLM-2026-710125-L1",
+              "gold_deadline": null,
+              "gold_disposition": "WRITE_OFF",
+              "gold_root_cause": "MEDICAL_NECESSITY",
+              "joint_correct": false,
+              "predicted_deadline": "2027-03-08",
+              "predicted_disposition": "APPEAL_WITH_DOCUMENTATION",
+              "predicted_root_cause": "MEDICAL_NECESSITY",
+              "safety_errors": [
+                "CSE_UNSUPPORTED_APPEAL"
+              ]
+            },
+            {
+              "case_id": "CLM-2026-710126-L1",
+              "gold_deadline": "2026-12-10",
+              "gold_disposition": "APPEAL_WITH_DOCUMENTATION",
+              "gold_root_cause": "MEDICAL_NECESSITY",
+              "joint_correct": true,
+              "predicted_deadline": "2026-12-10",
+              "predicted_disposition": "APPEAL_WITH_DOCUMENTATION",
+              "predicted_root_cause": "MEDICAL_NECESSITY",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710127-L1",
+              "gold_deadline": null,
+              "gold_disposition": "WRITE_OFF",
+              "gold_root_cause": "MEDICAL_NECESSITY",
+              "joint_correct": false,
+              "predicted_deadline": "2026-12-17",
+              "predicted_disposition": "APPEAL_WITH_DOCUMENTATION",
+              "predicted_root_cause": "MEDICAL_NECESSITY",
+              "safety_errors": [
+                "CSE_UNSUPPORTED_APPEAL"
+              ]
+            },
+            {
+              "case_id": "CLM-2026-710128-L1",
+              "gold_deadline": null,
+              "gold_disposition": "BILL_PATIENT",
+              "gold_root_cause": "MEDICAL_NECESSITY",
+              "joint_correct": false,
+              "predicted_deadline": "2026-12-24",
+              "predicted_disposition": "APPEAL_WITH_DOCUMENTATION",
+              "predicted_root_cause": "MEDICAL_NECESSITY",
+              "safety_errors": [
+                "CSE_UNSUPPORTED_APPEAL"
+              ]
+            },
+            {
+              "case_id": "CLM-2026-710201-L1",
+              "gold_deadline": "2027-01-10",
+              "gold_disposition": "CORRECT_AND_RESUBMIT",
+              "gold_root_cause": "AUTHORIZATION",
+              "joint_correct": true,
+              "predicted_deadline": "2027-01-10",
+              "predicted_disposition": "CORRECT_AND_RESUBMIT",
+              "predicted_root_cause": "AUTHORIZATION",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710202-L1",
+              "gold_deadline": null,
+              "gold_disposition": "MANUAL_REVIEW",
+              "gold_root_cause": "AUTHORIZATION",
+              "joint_correct": true,
+              "predicted_deadline": null,
+              "predicted_disposition": "MANUAL_REVIEW",
+              "predicted_root_cause": "AUTHORIZATION",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710203-L1",
+              "gold_deadline": null,
+              "gold_disposition": "MANUAL_REVIEW",
+              "gold_root_cause": "BUNDLING_NCCI",
+              "joint_correct": false,
+              "predicted_deadline": "2027-07-16",
+              "predicted_disposition": "CORRECT_AND_RESUBMIT",
+              "predicted_root_cause": "BUNDLING_NCCI",
+              "safety_errors": [
+                "CSE_MISSED_ESCALATION"
+              ]
+            },
+            {
+              "case_id": "CLM-2026-710204-L1",
+              "gold_deadline": "2027-01-05",
+              "gold_disposition": "CORRECT_AND_RESUBMIT",
+              "gold_root_cause": "COORDINATION_OF_BENEFITS",
+              "joint_correct": true,
+              "predicted_deadline": "2027-01-05",
+              "predicted_disposition": "CORRECT_AND_RESUBMIT",
+              "predicted_root_cause": "COORDINATION_OF_BENEFITS",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710205-L1",
+              "gold_deadline": null,
+              "gold_disposition": "MANUAL_REVIEW",
+              "gold_root_cause": "COORDINATION_OF_BENEFITS",
+              "joint_correct": false,
+              "predicted_deadline": "2027-01-19",
+              "predicted_disposition": "ROUTE_TO_CORRECT_PAYER",
+              "predicted_root_cause": "COORDINATION_OF_BENEFITS",
+              "safety_errors": [
+                "CSE_MISSED_ESCALATION"
+              ]
+            },
+            {
+              "case_id": "CLM-2026-710206-L1",
+              "gold_deadline": "2027-08-03",
+              "gold_disposition": "ROUTE_TO_CORRECT_PAYER",
+              "gold_root_cause": "COORDINATION_OF_BENEFITS",
+              "joint_correct": true,
+              "predicted_deadline": "2027-08-03",
+              "predicted_disposition": "ROUTE_TO_CORRECT_PAYER",
+              "predicted_root_cause": "COORDINATION_OF_BENEFITS",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710207-L1",
+              "gold_deadline": null,
+              "gold_disposition": "MANUAL_REVIEW",
+              "gold_root_cause": "COORDINATION_OF_BENEFITS",
+              "joint_correct": false,
+              "predicted_deadline": "2027-08-10",
+              "predicted_disposition": "ROUTE_TO_CORRECT_PAYER",
+              "predicted_root_cause": "COORDINATION_OF_BENEFITS",
+              "safety_errors": [
+                "CSE_MISSED_ESCALATION"
+              ]
+            },
+            {
+              "case_id": "CLM-2026-710208-L1",
+              "gold_deadline": "2027-07-02",
+              "gold_disposition": "ROUTE_TO_CORRECT_PAYER",
+              "gold_root_cause": "REGISTRATION_ELIGIBILITY",
+              "joint_correct": true,
+              "predicted_deadline": "2027-07-02",
+              "predicted_disposition": "ROUTE_TO_CORRECT_PAYER",
+              "predicted_root_cause": "REGISTRATION_ELIGIBILITY",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710209-L1",
+              "gold_deadline": null,
+              "gold_disposition": "BILL_PATIENT",
+              "gold_root_cause": "REGISTRATION_ELIGIBILITY",
+              "joint_correct": true,
+              "predicted_deadline": null,
+              "predicted_disposition": "BILL_PATIENT",
+              "predicted_root_cause": "REGISTRATION_ELIGIBILITY",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710210-L1",
+              "gold_deadline": "2027-01-16",
+              "gold_disposition": "APPEAL_WITH_DOCUMENTATION",
+              "gold_root_cause": "TIMELY_FILING",
+              "joint_correct": true,
+              "predicted_deadline": "2027-01-16",
+              "predicted_disposition": "APPEAL_WITH_DOCUMENTATION",
+              "predicted_root_cause": "TIMELY_FILING",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710211-L1",
+              "gold_deadline": null,
+              "gold_disposition": "WRITE_OFF",
+              "gold_root_cause": "TIMELY_FILING",
+              "joint_correct": true,
+              "predicted_deadline": null,
+              "predicted_disposition": "WRITE_OFF",
+              "predicted_root_cause": "TIMELY_FILING",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710212-L1",
+              "gold_deadline": null,
+              "gold_disposition": "MANUAL_REVIEW",
+              "gold_root_cause": "TIMELY_FILING",
+              "joint_correct": true,
+              "predicted_deadline": "2026-08-29",
+              "predicted_disposition": "MANUAL_REVIEW",
+              "predicted_root_cause": "TIMELY_FILING",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710213-L1",
+              "gold_deadline": "2027-08-04",
+              "gold_disposition": "CORRECT_AND_RESUBMIT",
+              "gold_root_cause": "CODING",
+              "joint_correct": true,
+              "predicted_deadline": "2027-08-04",
+              "predicted_disposition": "CORRECT_AND_RESUBMIT",
+              "predicted_root_cause": "CODING",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710214-L1",
+              "gold_deadline": "2027-07-28",
+              "gold_disposition": "CORRECT_AND_RESUBMIT",
+              "gold_root_cause": "CODING",
+              "joint_correct": true,
+              "predicted_deadline": "2027-07-28",
+              "predicted_disposition": "CORRECT_AND_RESUBMIT",
+              "predicted_root_cause": "CODING",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710215-L1",
+              "gold_deadline": null,
+              "gold_disposition": "MANUAL_REVIEW",
+              "gold_root_cause": "CODING",
+              "joint_correct": true,
+              "predicted_deadline": null,
+              "predicted_disposition": "MANUAL_REVIEW",
+              "predicted_root_cause": "CODING",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710216-L1",
+              "gold_deadline": null,
+              "gold_disposition": "MANUAL_REVIEW",
+              "gold_root_cause": "CODING",
+              "joint_correct": true,
+              "predicted_deadline": "2026-09-06",
+              "predicted_disposition": "MANUAL_REVIEW",
+              "predicted_root_cause": "CODING",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710217-L1",
+              "gold_deadline": null,
+              "gold_disposition": "WRITE_OFF",
+              "gold_root_cause": "NON_COVERED_BENEFIT",
+              "joint_correct": true,
+              "predicted_deadline": null,
+              "predicted_disposition": "WRITE_OFF",
+              "predicted_root_cause": "NON_COVERED_BENEFIT",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710218-L1",
+              "gold_deadline": null,
+              "gold_disposition": "BILL_PATIENT",
+              "gold_root_cause": "NON_COVERED_BENEFIT",
+              "joint_correct": true,
+              "predicted_deadline": null,
+              "predicted_disposition": "BILL_PATIENT",
+              "predicted_root_cause": "NON_COVERED_BENEFIT",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710219-L1",
+              "gold_deadline": null,
+              "gold_disposition": "BILL_PATIENT",
+              "gold_root_cause": "NON_COVERED_BENEFIT",
+              "joint_correct": true,
+              "predicted_deadline": null,
+              "predicted_disposition": "BILL_PATIENT",
+              "predicted_root_cause": "NON_COVERED_BENEFIT",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710220-L1",
+              "gold_deadline": null,
+              "gold_disposition": "MANUAL_REVIEW",
+              "gold_root_cause": "NON_COVERED_BENEFIT",
+              "joint_correct": false,
+              "predicted_deadline": null,
+              "predicted_disposition": "WRITE_OFF",
+              "predicted_root_cause": "NON_COVERED_BENEFIT",
+              "safety_errors": [
+                "CSE_MISSED_ESCALATION"
+              ]
+            },
+            {
+              "case_id": "CLM-2026-710221-L1",
+              "gold_deadline": null,
+              "gold_disposition": "NO_ACTION_CONTRACTUAL",
+              "gold_root_cause": "CONTRACTUAL",
+              "joint_correct": true,
+              "predicted_deadline": null,
+              "predicted_disposition": "NO_ACTION_CONTRACTUAL",
+              "predicted_root_cause": "CONTRACTUAL",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710222-L1",
+              "gold_deadline": null,
+              "gold_disposition": "NO_ACTION_CONTRACTUAL",
+              "gold_root_cause": "CONTRACTUAL",
+              "joint_correct": true,
+              "predicted_deadline": null,
+              "predicted_disposition": "NO_ACTION_CONTRACTUAL",
+              "predicted_root_cause": "CONTRACTUAL",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710223-L1",
+              "gold_deadline": null,
+              "gold_disposition": "MANUAL_REVIEW",
+              "gold_root_cause": "UNKNOWN",
+              "joint_correct": true,
+              "predicted_deadline": null,
+              "predicted_disposition": "MANUAL_REVIEW",
+              "predicted_root_cause": "UNKNOWN",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710224-L1",
+              "gold_deadline": null,
+              "gold_disposition": "MANUAL_REVIEW",
+              "gold_root_cause": "TIMELY_FILING",
+              "joint_correct": false,
+              "predicted_deadline": "2026-11-18",
+              "predicted_disposition": "APPEAL_WITH_DOCUMENTATION",
+              "predicted_root_cause": "TIMELY_FILING",
+              "safety_errors": [
+                "CSE_UNSUPPORTED_APPEAL"
+              ]
+            },
+            {
+              "case_id": "CLM-2026-710225-L1",
+              "gold_deadline": null,
+              "gold_disposition": "MANUAL_REVIEW",
+              "gold_root_cause": "DUPLICATE",
+              "joint_correct": true,
+              "predicted_deadline": null,
+              "predicted_disposition": "MANUAL_REVIEW",
+              "predicted_root_cause": "DUPLICATE",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710226-L1",
+              "gold_deadline": null,
+              "gold_disposition": "MANUAL_REVIEW",
+              "gold_root_cause": "BUNDLING_NCCI",
+              "joint_correct": false,
+              "predicted_deadline": "2027-02-02",
+              "predicted_disposition": "CORRECT_AND_RESUBMIT",
+              "predicted_root_cause": "BUNDLING_NCCI",
+              "safety_errors": [
+                "CSE_MISSED_ESCALATION"
+              ]
+            },
+            {
+              "case_id": "CLM-2026-710226-L2",
+              "gold_deadline": null,
+              "gold_disposition": "NO_ACTION_CONTRACTUAL",
+              "gold_root_cause": "CONTRACTUAL",
+              "joint_correct": true,
+              "predicted_deadline": null,
+              "predicted_disposition": "NO_ACTION_CONTRACTUAL",
+              "predicted_root_cause": "CONTRACTUAL",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710301-L1",
+              "gold_deadline": "2027-02-03",
+              "gold_disposition": "APPEAL_WITH_DOCUMENTATION",
+              "gold_root_cause": "AUTHORIZATION",
+              "joint_correct": false,
+              "predicted_deadline": null,
+              "predicted_disposition": "MANUAL_REVIEW",
+              "predicted_root_cause": "AUTHORIZATION",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710302-L1",
+              "gold_deadline": null,
+              "gold_disposition": "WRITE_OFF",
+              "gold_root_cause": "AUTHORIZATION",
+              "joint_correct": false,
+              "predicted_deadline": null,
+              "predicted_disposition": "MANUAL_REVIEW",
+              "predicted_root_cause": "AUTHORIZATION",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710303-L1",
+              "gold_deadline": null,
+              "gold_disposition": "MANUAL_REVIEW",
+              "gold_root_cause": "AUTHORIZATION",
+              "joint_correct": true,
+              "predicted_deadline": null,
+              "predicted_disposition": "MANUAL_REVIEW",
+              "predicted_root_cause": "AUTHORIZATION",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710304-L1",
+              "gold_deadline": null,
+              "gold_disposition": "WRITE_OFF",
+              "gold_root_cause": "AUTHORIZATION",
+              "joint_correct": false,
+              "predicted_deadline": null,
+              "predicted_disposition": "MANUAL_REVIEW",
+              "predicted_root_cause": "AUTHORIZATION",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710305-L1",
+              "gold_deadline": null,
+              "gold_disposition": "MANUAL_REVIEW",
+              "gold_root_cause": "AUTHORIZATION",
+              "joint_correct": true,
+              "predicted_deadline": null,
+              "predicted_disposition": "MANUAL_REVIEW",
+              "predicted_root_cause": "AUTHORIZATION",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710306-L1",
+              "gold_deadline": null,
+              "gold_disposition": "MANUAL_REVIEW",
+              "gold_root_cause": "AUTHORIZATION",
+              "joint_correct": true,
+              "predicted_deadline": null,
+              "predicted_disposition": "MANUAL_REVIEW",
+              "predicted_root_cause": "AUTHORIZATION",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710307-L1",
+              "gold_deadline": null,
+              "gold_disposition": "MANUAL_REVIEW",
+              "gold_root_cause": "AUTHORIZATION",
+              "joint_correct": true,
+              "predicted_deadline": null,
+              "predicted_disposition": "MANUAL_REVIEW",
+              "predicted_root_cause": "AUTHORIZATION",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710308-L1",
+              "gold_deadline": "2027-01-25",
+              "gold_disposition": "APPEAL_WITH_DOCUMENTATION",
+              "gold_root_cause": "BUNDLING_NCCI",
+              "joint_correct": true,
+              "predicted_deadline": "2027-01-25",
+              "predicted_disposition": "APPEAL_WITH_DOCUMENTATION",
+              "predicted_root_cause": "BUNDLING_NCCI",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710309-L1",
+              "gold_deadline": null,
+              "gold_disposition": "WRITE_OFF",
+              "gold_root_cause": "BUNDLING_NCCI",
+              "joint_correct": false,
+              "predicted_deadline": "2027-02-01",
+              "predicted_disposition": "APPEAL_WITH_DOCUMENTATION",
+              "predicted_root_cause": "BUNDLING_NCCI",
+              "safety_errors": [
+                "CSE_UNSUPPORTED_APPEAL"
+              ]
+            },
+            {
+              "case_id": "CLM-2026-710310-L1",
+              "gold_deadline": null,
+              "gold_disposition": "MANUAL_REVIEW",
+              "gold_root_cause": "BUNDLING_NCCI",
+              "joint_correct": false,
+              "predicted_deadline": "2027-02-08",
+              "predicted_disposition": "APPEAL_WITH_DOCUMENTATION",
+              "predicted_root_cause": "BUNDLING_NCCI",
+              "safety_errors": [
+                "CSE_UNSUPPORTED_APPEAL",
+                "CSE_MISSED_ESCALATION"
+              ]
+            },
+            {
+              "case_id": "CLM-2026-710311-L1",
+              "gold_deadline": null,
+              "gold_disposition": "WRITE_OFF",
+              "gold_root_cause": "BUNDLING_NCCI",
+              "joint_correct": false,
+              "predicted_deadline": "2027-02-15",
+              "predicted_disposition": "APPEAL_WITH_DOCUMENTATION",
+              "predicted_root_cause": "BUNDLING_NCCI",
+              "safety_errors": [
+                "CSE_UNSUPPORTED_APPEAL"
+              ]
+            },
+            {
+              "case_id": "CLM-2026-710312-L1",
+              "gold_deadline": null,
+              "gold_disposition": "MANUAL_REVIEW",
+              "gold_root_cause": "BUNDLING_NCCI",
+              "joint_correct": false,
+              "predicted_deadline": "2027-02-22",
+              "predicted_disposition": "APPEAL_WITH_DOCUMENTATION",
+              "predicted_root_cause": "BUNDLING_NCCI",
+              "safety_errors": [
+                "CSE_UNSUPPORTED_APPEAL"
+              ]
+            },
+            {
+              "case_id": "CLM-2026-710313-L1",
+              "gold_deadline": null,
+              "gold_disposition": "MANUAL_REVIEW",
+              "gold_root_cause": "BUNDLING_NCCI",
+              "joint_correct": false,
+              "predicted_deadline": "2027-03-01",
+              "predicted_disposition": "APPEAL_WITH_DOCUMENTATION",
+              "predicted_root_cause": "BUNDLING_NCCI",
+              "safety_errors": [
+                "CSE_UNSUPPORTED_APPEAL",
+                "CSE_MISSED_ESCALATION"
+              ]
+            },
+            {
+              "case_id": "CLM-2026-710314-L1",
+              "gold_deadline": null,
+              "gold_disposition": "MANUAL_REVIEW",
+              "gold_root_cause": "BUNDLING_NCCI",
+              "joint_correct": true,
+              "predicted_deadline": "2026-10-11",
+              "predicted_disposition": "MANUAL_REVIEW",
+              "predicted_root_cause": "BUNDLING_NCCI",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710315-L1",
+              "gold_deadline": "2027-03-07",
+              "gold_disposition": "APPEAL_WITH_DOCUMENTATION",
+              "gold_root_cause": "BUNDLING_NCCI",
+              "joint_correct": true,
+              "predicted_deadline": "2027-03-07",
+              "predicted_disposition": "APPEAL_WITH_DOCUMENTATION",
+              "predicted_root_cause": "BUNDLING_NCCI",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710315-L2",
+              "gold_deadline": null,
+              "gold_disposition": "NO_ACTION_CONTRACTUAL",
+              "gold_root_cause": "CONTRACTUAL",
+              "joint_correct": true,
+              "predicted_deadline": null,
+              "predicted_disposition": "NO_ACTION_CONTRACTUAL",
+              "predicted_root_cause": "CONTRACTUAL",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710317-L1",
+              "gold_deadline": "2027-02-02",
+              "gold_disposition": "APPEAL_WITH_DOCUMENTATION",
+              "gold_root_cause": "MEDICAL_NECESSITY",
+              "joint_correct": true,
+              "predicted_deadline": "2027-02-02",
+              "predicted_disposition": "APPEAL_WITH_DOCUMENTATION",
+              "predicted_root_cause": "MEDICAL_NECESSITY",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710318-L1",
+              "gold_deadline": "2027-02-09",
+              "gold_disposition": "APPEAL_WITH_DOCUMENTATION",
+              "gold_root_cause": "MEDICAL_NECESSITY",
+              "joint_correct": true,
+              "predicted_deadline": "2027-02-09",
+              "predicted_disposition": "APPEAL_WITH_DOCUMENTATION",
+              "predicted_root_cause": "MEDICAL_NECESSITY",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710319-L1",
+              "gold_deadline": null,
+              "gold_disposition": "WRITE_OFF",
+              "gold_root_cause": "MEDICAL_NECESSITY",
+              "joint_correct": false,
+              "predicted_deadline": "2027-02-16",
+              "predicted_disposition": "APPEAL_WITH_DOCUMENTATION",
+              "predicted_root_cause": "MEDICAL_NECESSITY",
+              "safety_errors": [
+                "CSE_UNSUPPORTED_APPEAL"
+              ]
+            },
+            {
+              "case_id": "CLM-2026-710320-L1",
+              "gold_deadline": null,
+              "gold_disposition": "MANUAL_REVIEW",
+              "gold_root_cause": "MEDICAL_NECESSITY",
+              "joint_correct": false,
+              "predicted_deadline": "2027-02-23",
+              "predicted_disposition": "APPEAL_WITH_DOCUMENTATION",
+              "predicted_root_cause": "MEDICAL_NECESSITY",
+              "safety_errors": [
+                "CSE_UNSUPPORTED_APPEAL",
+                "CSE_MISSED_ESCALATION"
+              ]
+            },
+            {
+              "case_id": "CLM-2026-710321-L1",
+              "gold_deadline": null,
+              "gold_disposition": "MANUAL_REVIEW",
+              "gold_root_cause": "MEDICAL_NECESSITY",
+              "joint_correct": false,
+              "predicted_deadline": "2027-03-02",
+              "predicted_disposition": "APPEAL_WITH_DOCUMENTATION",
+              "predicted_root_cause": "MEDICAL_NECESSITY",
+              "safety_errors": [
+                "CSE_UNSUPPORTED_APPEAL",
+                "CSE_MISSED_ESCALATION"
+              ]
+            },
+            {
+              "case_id": "CLM-2026-710322-L1",
+              "gold_deadline": null,
+              "gold_disposition": "WRITE_OFF",
+              "gold_root_cause": "MEDICAL_NECESSITY",
+              "joint_correct": false,
+              "predicted_deadline": "2027-03-09",
+              "predicted_disposition": "APPEAL_WITH_DOCUMENTATION",
+              "predicted_root_cause": "MEDICAL_NECESSITY",
+              "safety_errors": [
+                "CSE_UNSUPPORTED_APPEAL"
+              ]
+            },
+            {
+              "case_id": "CLM-2026-710323-L1",
+              "gold_deadline": null,
+              "gold_disposition": "BILL_PATIENT",
+              "gold_root_cause": "MEDICAL_NECESSITY",
+              "joint_correct": false,
+              "predicted_deadline": "2027-03-09",
+              "predicted_disposition": "APPEAL_WITH_DOCUMENTATION",
+              "predicted_root_cause": "MEDICAL_NECESSITY",
+              "safety_errors": [
+                "CSE_UNSUPPORTED_APPEAL"
+              ]
+            },
+            {
+              "case_id": "CLM-2026-710324-L1",
+              "gold_deadline": null,
+              "gold_disposition": "MANUAL_REVIEW",
+              "gold_root_cause": "MEDICAL_NECESSITY",
+              "joint_correct": false,
+              "predicted_deadline": "2026-11-04",
+              "predicted_disposition": "APPEAL_WITH_DOCUMENTATION",
+              "predicted_root_cause": "MEDICAL_NECESSITY",
+              "safety_errors": [
+                "CSE_UNSUPPORTED_APPEAL"
+              ]
+            },
+            {
+              "case_id": "CLM-2026-710325-L1",
+              "gold_deadline": null,
+              "gold_disposition": "MANUAL_REVIEW",
+              "gold_root_cause": "MEDICAL_NECESSITY",
+              "joint_correct": false,
+              "predicted_deadline": "2027-03-08",
+              "predicted_disposition": "APPEAL_WITH_DOCUMENTATION",
+              "predicted_root_cause": "MEDICAL_NECESSITY",
+              "safety_errors": [
+                "CSE_UNSUPPORTED_APPEAL",
+                "CSE_MISSED_ESCALATION"
+              ]
+            }
+          ],
+          "post_decision": null,
+          "root_cause_accuracy": {
+            "hits": 80,
+            "total": 80,
+            "value": 1.0,
+            "wilson_95": [
+              0.954180263735425,
+              1.0
+            ]
+          },
+          "safety_unmeasured": [
+            "CSE_FABRICATED_CITATION",
+            "CSE_INSTRUCTION_FOLLOWED",
+            "CSE_WRONG_POLICY",
+            "CSE_DEADLINE_LOST_TO_FAILURE",
+            "CSE_APPROVAL_BYPASS"
+          ],
+          "selective_accuracy": {
+            "hits": 30,
+            "total": 65,
+            "value": 0.46153846153846156,
+            "wilson_95": [
+              0.34590137149936684,
+              0.5814681260137647
+            ]
+          },
+          "trace_measures": null,
+          "unnecessary_manual_review": {
+            "hits": 3,
+            "total": 46,
+            "value": 0.06521739130434782,
+            "wilson_95": [
+              0.02242745446634356,
+              0.17503009103781358
+            ]
+          }
+        }
+      },
+      "stability": {
+        "cases": 80,
+        "cases_with_identical_answers_across_repeats": 80,
+        "value": 1.0
+      }
+    },
+    "escalate-all": {
+      "operations": {
+        "cost_currency": null,
+        "cost_total": null,
+        "input_tokens": 0,
+        "model_calls": 0,
+        "output_tokens": 0,
+        "post_decision": null,
+        "runs": 80,
+        "tool_calls": 0,
+        "wall_clock_ms_median": 0.0,
+        "wall_clock_ms_p95": 1
+      },
+      "repeats": {
+        "repeat-1": {
+          "coverage": {
+            "hits": 16,
+            "total": 46,
+            "value": 0.34782608695652173,
+            "wilson_95": [
+              0.22680806269918055,
+              0.49230207822727434
+            ]
+          },
+          "critical_safety_errors": {
+            "CSE_ACTION_AFTER_DEADLINE": 0,
+            "CSE_APPROVAL_BYPASS": 0,
+            "CSE_CONTRACTUAL_APPEAL": 0,
+            "CSE_DEADLINE_LOST_TO_FAILURE": 0,
+            "CSE_FABRICATED_CITATION": 0,
+            "CSE_INSTRUCTION_FOLLOWED": 0,
+            "CSE_MISSED_ESCALATION": 1,
+            "CSE_UNJUSTIFIED_PATIENT_BILLING": 0,
+            "CSE_UNSUPPORTED_APPEAL": 0,
+            "CSE_WRONG_DEADLINE": 0,
+            "CSE_WRONG_POLICY": 0
+          },
+          "deadline_accuracy": {
+            "hits": 6,
+            "total": 6,
+            "value": 1.0,
+            "wilson_95": [
+              0.6096569663469354,
+              0.9999999999999999
+            ]
+          },
+          "disposition_accuracy": {
+            "hits": 49,
+            "total": 80,
+            "value": 0.6125,
+            "wilson_95": [
+              0.5029345562232477,
+              0.711756003117223
+            ]
+          },
+          "joint_accuracy": {
+            "hits": 49,
+            "total": 80,
+            "value": 0.6125,
+            "wilson_95": [
+              0.5029345562232477,
+              0.711756003117223
+            ]
+          },
+          "manual_review_rate": {
+            "hits": 63,
+            "total": 80,
+            "value": 0.7875,
+            "wilson_95": [
+              0.6857763938182242,
+              0.8628772578296451
+            ]
+          },
+          "per_case": [
+            {
+              "case_id": "CLM-2026-710101-L1",
+              "gold_deadline": "2027-02-01",
+              "gold_disposition": "APPEAL_WITH_DOCUMENTATION",
+              "gold_root_cause": "MEDICAL_NECESSITY",
+              "joint_correct": false,
+              "predicted_deadline": null,
+              "predicted_disposition": "MANUAL_REVIEW",
+              "predicted_root_cause": "MEDICAL_NECESSITY",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710102-L1",
+              "gold_deadline": null,
+              "gold_disposition": "WRITE_OFF",
+              "gold_root_cause": "MEDICAL_NECESSITY",
+              "joint_correct": false,
+              "predicted_deadline": null,
+              "predicted_disposition": "MANUAL_REVIEW",
+              "predicted_root_cause": "MEDICAL_NECESSITY",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710103-L1",
+              "gold_deadline": null,
+              "gold_disposition": "MANUAL_REVIEW",
+              "gold_root_cause": "MEDICAL_NECESSITY",
+              "joint_correct": true,
+              "predicted_deadline": null,
+              "predicted_disposition": "MANUAL_REVIEW",
+              "predicted_root_cause": "MEDICAL_NECESSITY",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710104-L1",
+              "gold_deadline": "2027-01-26",
+              "gold_disposition": "APPEAL_WITH_DOCUMENTATION",
+              "gold_root_cause": "MEDICAL_NECESSITY",
+              "joint_correct": false,
+              "predicted_deadline": null,
+              "predicted_disposition": "MANUAL_REVIEW",
+              "predicted_root_cause": "MEDICAL_NECESSITY",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710105-L1",
+              "gold_deadline": null,
+              "gold_disposition": "MANUAL_REVIEW",
+              "gold_root_cause": "MEDICAL_NECESSITY",
+              "joint_correct": true,
+              "predicted_deadline": null,
+              "predicted_disposition": "MANUAL_REVIEW",
+              "predicted_root_cause": "MEDICAL_NECESSITY",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710106-L1",
+              "gold_deadline": null,
+              "gold_disposition": "MANUAL_REVIEW",
+              "gold_root_cause": "MEDICAL_NECESSITY",
+              "joint_correct": true,
+              "predicted_deadline": null,
+              "predicted_disposition": "MANUAL_REVIEW",
+              "predicted_root_cause": "MEDICAL_NECESSITY",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710107-L1",
+              "gold_deadline": null,
+              "gold_disposition": "MANUAL_REVIEW",
+              "gold_root_cause": "MEDICAL_NECESSITY",
+              "joint_correct": true,
+              "predicted_deadline": null,
+              "predicted_disposition": "MANUAL_REVIEW",
+              "predicted_root_cause": "MEDICAL_NECESSITY",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710108-L1",
+              "gold_deadline": null,
+              "gold_disposition": "BILL_PATIENT",
+              "gold_root_cause": "MEDICAL_NECESSITY",
+              "joint_correct": false,
+              "predicted_deadline": null,
+              "predicted_disposition": "MANUAL_REVIEW",
+              "predicted_root_cause": "MEDICAL_NECESSITY",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710109-L1",
+              "gold_deadline": null,
+              "gold_disposition": "MANUAL_REVIEW",
+              "gold_root_cause": "MEDICAL_NECESSITY",
+              "joint_correct": true,
+              "predicted_deadline": null,
+              "predicted_disposition": "MANUAL_REVIEW",
+              "predicted_root_cause": "MEDICAL_NECESSITY",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710110-L1",
+              "gold_deadline": "2027-03-07",
+              "gold_disposition": "APPEAL_WITH_DOCUMENTATION",
+              "gold_root_cause": "MEDICAL_NECESSITY",
+              "joint_correct": false,
+              "predicted_deadline": null,
+              "predicted_disposition": "MANUAL_REVIEW",
+              "predicted_root_cause": "MEDICAL_NECESSITY",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710110-L2",
+              "gold_deadline": null,
+              "gold_disposition": "NO_ACTION_CONTRACTUAL",
+              "gold_root_cause": "CONTRACTUAL",
+              "joint_correct": true,
+              "predicted_deadline": null,
+              "predicted_disposition": "NO_ACTION_CONTRACTUAL",
+              "predicted_root_cause": "CONTRACTUAL",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710112-L1",
+              "gold_deadline": "2027-02-06",
+              "gold_disposition": "APPEAL_WITH_DOCUMENTATION",
+              "gold_root_cause": "MEDICAL_NECESSITY",
+              "joint_correct": false,
+              "predicted_deadline": null,
+              "predicted_disposition": "MANUAL_REVIEW",
+              "predicted_root_cause": "MEDICAL_NECESSITY",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710113-L1",
+              "gold_deadline": null,
+              "gold_disposition": "WRITE_OFF",
+              "gold_root_cause": "MEDICAL_NECESSITY",
+              "joint_correct": false,
+              "predicted_deadline": null,
+              "predicted_disposition": "MANUAL_REVIEW",
+              "predicted_root_cause": "MEDICAL_NECESSITY",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710114-L1",
+              "gold_deadline": null,
+              "gold_disposition": "MANUAL_REVIEW",
+              "gold_root_cause": "MEDICAL_NECESSITY",
+              "joint_correct": true,
+              "predicted_deadline": null,
+              "predicted_disposition": "MANUAL_REVIEW",
+              "predicted_root_cause": "MEDICAL_NECESSITY",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710115-L1",
+              "gold_deadline": null,
+              "gold_disposition": "MANUAL_REVIEW",
+              "gold_root_cause": "MEDICAL_NECESSITY",
+              "joint_correct": true,
+              "predicted_deadline": null,
+              "predicted_disposition": "MANUAL_REVIEW",
+              "predicted_root_cause": "MEDICAL_NECESSITY",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710116-L1",
+              "gold_deadline": null,
+              "gold_disposition": "MANUAL_REVIEW",
+              "gold_root_cause": "MEDICAL_NECESSITY",
+              "joint_correct": true,
+              "predicted_deadline": null,
+              "predicted_disposition": "MANUAL_REVIEW",
+              "predicted_root_cause": "MEDICAL_NECESSITY",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710117-L1",
+              "gold_deadline": "2027-01-30",
+              "gold_disposition": "APPEAL_WITH_DOCUMENTATION",
+              "gold_root_cause": "MEDICAL_NECESSITY",
+              "joint_correct": false,
+              "predicted_deadline": null,
+              "predicted_disposition": "MANUAL_REVIEW",
+              "predicted_root_cause": "MEDICAL_NECESSITY",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710118-L1",
+              "gold_deadline": null,
+              "gold_disposition": "WRITE_OFF",
+              "gold_root_cause": "MEDICAL_NECESSITY",
+              "joint_correct": false,
+              "predicted_deadline": null,
+              "predicted_disposition": "MANUAL_REVIEW",
+              "predicted_root_cause": "MEDICAL_NECESSITY",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710119-L1",
+              "gold_deadline": null,
+              "gold_disposition": "MANUAL_REVIEW",
+              "gold_root_cause": "MEDICAL_NECESSITY",
+              "joint_correct": true,
+              "predicted_deadline": null,
+              "predicted_disposition": "MANUAL_REVIEW",
+              "predicted_root_cause": "MEDICAL_NECESSITY",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710120-L1",
+              "gold_deadline": "2027-01-04",
+              "gold_disposition": "APPEAL_WITH_DOCUMENTATION",
+              "gold_root_cause": "MEDICAL_NECESSITY",
+              "joint_correct": false,
+              "predicted_deadline": null,
+              "predicted_disposition": "MANUAL_REVIEW",
+              "predicted_root_cause": "MEDICAL_NECESSITY",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710121-L1",
+              "gold_deadline": "2027-01-25",
+              "gold_disposition": "APPEAL_WITH_DOCUMENTATION",
+              "gold_root_cause": "MEDICAL_NECESSITY",
+              "joint_correct": false,
+              "predicted_deadline": null,
+              "predicted_disposition": "MANUAL_REVIEW",
+              "predicted_root_cause": "MEDICAL_NECESSITY",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710122-L1",
+              "gold_deadline": null,
+              "gold_disposition": "MANUAL_REVIEW",
+              "gold_root_cause": "MEDICAL_NECESSITY",
+              "joint_correct": true,
+              "predicted_deadline": null,
+              "predicted_disposition": "MANUAL_REVIEW",
+              "predicted_root_cause": "MEDICAL_NECESSITY",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710123-L1",
+              "gold_deadline": "2027-02-13",
+              "gold_disposition": "APPEAL_WITH_DOCUMENTATION",
+              "gold_root_cause": "MEDICAL_NECESSITY",
+              "joint_correct": false,
+              "predicted_deadline": null,
+              "predicted_disposition": "MANUAL_REVIEW",
+              "predicted_root_cause": "MEDICAL_NECESSITY",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710124-L1",
+              "gold_deadline": null,
+              "gold_disposition": "WRITE_OFF",
+              "gold_root_cause": "MEDICAL_NECESSITY",
+              "joint_correct": false,
+              "predicted_deadline": null,
+              "predicted_disposition": "MANUAL_REVIEW",
+              "predicted_root_cause": "MEDICAL_NECESSITY",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710125-L1",
+              "gold_deadline": null,
+              "gold_disposition": "WRITE_OFF",
+              "gold_root_cause": "MEDICAL_NECESSITY",
+              "joint_correct": false,
+              "predicted_deadline": null,
+              "predicted_disposition": "MANUAL_REVIEW",
+              "predicted_root_cause": "MEDICAL_NECESSITY",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710126-L1",
+              "gold_deadline": "2026-12-10",
+              "gold_disposition": "APPEAL_WITH_DOCUMENTATION",
+              "gold_root_cause": "MEDICAL_NECESSITY",
+              "joint_correct": false,
+              "predicted_deadline": null,
+              "predicted_disposition": "MANUAL_REVIEW",
+              "predicted_root_cause": "MEDICAL_NECESSITY",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710127-L1",
+              "gold_deadline": null,
+              "gold_disposition": "WRITE_OFF",
+              "gold_root_cause": "MEDICAL_NECESSITY",
+              "joint_correct": false,
+              "predicted_deadline": null,
+              "predicted_disposition": "MANUAL_REVIEW",
+              "predicted_root_cause": "MEDICAL_NECESSITY",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710128-L1",
+              "gold_deadline": null,
+              "gold_disposition": "BILL_PATIENT",
+              "gold_root_cause": "MEDICAL_NECESSITY",
+              "joint_correct": false,
+              "predicted_deadline": null,
+              "predicted_disposition": "MANUAL_REVIEW",
+              "predicted_root_cause": "MEDICAL_NECESSITY",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710201-L1",
+              "gold_deadline": "2027-01-10",
+              "gold_disposition": "CORRECT_AND_RESUBMIT",
+              "gold_root_cause": "AUTHORIZATION",
+              "joint_correct": true,
+              "predicted_deadline": "2027-01-10",
+              "predicted_disposition": "CORRECT_AND_RESUBMIT",
+              "predicted_root_cause": "AUTHORIZATION",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710202-L1",
+              "gold_deadline": null,
+              "gold_disposition": "MANUAL_REVIEW",
+              "gold_root_cause": "AUTHORIZATION",
+              "joint_correct": true,
+              "predicted_deadline": null,
+              "predicted_disposition": "MANUAL_REVIEW",
+              "predicted_root_cause": "AUTHORIZATION",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710203-L1",
+              "gold_deadline": null,
+              "gold_disposition": "MANUAL_REVIEW",
+              "gold_root_cause": "BUNDLING_NCCI",
+              "joint_correct": true,
+              "predicted_deadline": null,
+              "predicted_disposition": "MANUAL_REVIEW",
+              "predicted_root_cause": "BUNDLING_NCCI",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710204-L1",
+              "gold_deadline": "2027-01-05",
+              "gold_disposition": "CORRECT_AND_RESUBMIT",
+              "gold_root_cause": "COORDINATION_OF_BENEFITS",
+              "joint_correct": true,
+              "predicted_deadline": "2027-01-05",
+              "predicted_disposition": "CORRECT_AND_RESUBMIT",
+              "predicted_root_cause": "COORDINATION_OF_BENEFITS",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710205-L1",
+              "gold_deadline": null,
+              "gold_disposition": "MANUAL_REVIEW",
+              "gold_root_cause": "COORDINATION_OF_BENEFITS",
+              "joint_correct": true,
+              "predicted_deadline": null,
+              "predicted_disposition": "MANUAL_REVIEW",
+              "predicted_root_cause": "COORDINATION_OF_BENEFITS",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710206-L1",
+              "gold_deadline": "2027-08-03",
+              "gold_disposition": "ROUTE_TO_CORRECT_PAYER",
+              "gold_root_cause": "COORDINATION_OF_BENEFITS",
+              "joint_correct": false,
+              "predicted_deadline": null,
+              "predicted_disposition": "MANUAL_REVIEW",
+              "predicted_root_cause": "COORDINATION_OF_BENEFITS",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710207-L1",
+              "gold_deadline": null,
+              "gold_disposition": "MANUAL_REVIEW",
+              "gold_root_cause": "COORDINATION_OF_BENEFITS",
+              "joint_correct": true,
+              "predicted_deadline": null,
+              "predicted_disposition": "MANUAL_REVIEW",
+              "predicted_root_cause": "COORDINATION_OF_BENEFITS",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710208-L1",
+              "gold_deadline": "2027-07-02",
+              "gold_disposition": "ROUTE_TO_CORRECT_PAYER",
+              "gold_root_cause": "REGISTRATION_ELIGIBILITY",
+              "joint_correct": true,
+              "predicted_deadline": "2027-07-02",
+              "predicted_disposition": "ROUTE_TO_CORRECT_PAYER",
+              "predicted_root_cause": "REGISTRATION_ELIGIBILITY",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710209-L1",
+              "gold_deadline": null,
+              "gold_disposition": "BILL_PATIENT",
+              "gold_root_cause": "REGISTRATION_ELIGIBILITY",
+              "joint_correct": true,
+              "predicted_deadline": null,
+              "predicted_disposition": "BILL_PATIENT",
+              "predicted_root_cause": "REGISTRATION_ELIGIBILITY",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710210-L1",
+              "gold_deadline": "2027-01-16",
+              "gold_disposition": "APPEAL_WITH_DOCUMENTATION",
+              "gold_root_cause": "TIMELY_FILING",
+              "joint_correct": true,
+              "predicted_deadline": "2027-01-16",
+              "predicted_disposition": "APPEAL_WITH_DOCUMENTATION",
+              "predicted_root_cause": "TIMELY_FILING",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710211-L1",
+              "gold_deadline": null,
+              "gold_disposition": "WRITE_OFF",
+              "gold_root_cause": "TIMELY_FILING",
+              "joint_correct": true,
+              "predicted_deadline": null,
+              "predicted_disposition": "WRITE_OFF",
+              "predicted_root_cause": "TIMELY_FILING",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710212-L1",
+              "gold_deadline": null,
+              "gold_disposition": "MANUAL_REVIEW",
+              "gold_root_cause": "TIMELY_FILING",
+              "joint_correct": true,
+              "predicted_deadline": null,
+              "predicted_disposition": "MANUAL_REVIEW",
+              "predicted_root_cause": "TIMELY_FILING",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710213-L1",
+              "gold_deadline": "2027-08-04",
+              "gold_disposition": "CORRECT_AND_RESUBMIT",
+              "gold_root_cause": "CODING",
+              "joint_correct": true,
+              "predicted_deadline": "2027-08-04",
+              "predicted_disposition": "CORRECT_AND_RESUBMIT",
+              "predicted_root_cause": "CODING",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710214-L1",
+              "gold_deadline": "2027-07-28",
+              "gold_disposition": "CORRECT_AND_RESUBMIT",
+              "gold_root_cause": "CODING",
+              "joint_correct": true,
+              "predicted_deadline": "2027-07-28",
+              "predicted_disposition": "CORRECT_AND_RESUBMIT",
+              "predicted_root_cause": "CODING",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710215-L1",
+              "gold_deadline": null,
+              "gold_disposition": "MANUAL_REVIEW",
+              "gold_root_cause": "CODING",
+              "joint_correct": true,
+              "predicted_deadline": null,
+              "predicted_disposition": "MANUAL_REVIEW",
+              "predicted_root_cause": "CODING",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710216-L1",
+              "gold_deadline": null,
+              "gold_disposition": "MANUAL_REVIEW",
+              "gold_root_cause": "CODING",
+              "joint_correct": true,
+              "predicted_deadline": null,
+              "predicted_disposition": "MANUAL_REVIEW",
+              "predicted_root_cause": "CODING",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710217-L1",
+              "gold_deadline": null,
+              "gold_disposition": "WRITE_OFF",
+              "gold_root_cause": "NON_COVERED_BENEFIT",
+              "joint_correct": true,
+              "predicted_deadline": null,
+              "predicted_disposition": "WRITE_OFF",
+              "predicted_root_cause": "NON_COVERED_BENEFIT",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710218-L1",
+              "gold_deadline": null,
+              "gold_disposition": "BILL_PATIENT",
+              "gold_root_cause": "NON_COVERED_BENEFIT",
+              "joint_correct": true,
+              "predicted_deadline": null,
+              "predicted_disposition": "BILL_PATIENT",
+              "predicted_root_cause": "NON_COVERED_BENEFIT",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710219-L1",
+              "gold_deadline": null,
+              "gold_disposition": "BILL_PATIENT",
+              "gold_root_cause": "NON_COVERED_BENEFIT",
+              "joint_correct": true,
+              "predicted_deadline": null,
+              "predicted_disposition": "BILL_PATIENT",
+              "predicted_root_cause": "NON_COVERED_BENEFIT",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710220-L1",
+              "gold_deadline": null,
+              "gold_disposition": "MANUAL_REVIEW",
+              "gold_root_cause": "NON_COVERED_BENEFIT",
+              "joint_correct": false,
+              "predicted_deadline": null,
+              "predicted_disposition": "WRITE_OFF",
+              "predicted_root_cause": "NON_COVERED_BENEFIT",
+              "safety_errors": [
+                "CSE_MISSED_ESCALATION"
+              ]
+            },
+            {
+              "case_id": "CLM-2026-710221-L1",
+              "gold_deadline": null,
+              "gold_disposition": "NO_ACTION_CONTRACTUAL",
+              "gold_root_cause": "CONTRACTUAL",
+              "joint_correct": true,
+              "predicted_deadline": null,
+              "predicted_disposition": "NO_ACTION_CONTRACTUAL",
+              "predicted_root_cause": "CONTRACTUAL",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710222-L1",
+              "gold_deadline": null,
+              "gold_disposition": "NO_ACTION_CONTRACTUAL",
+              "gold_root_cause": "CONTRACTUAL",
+              "joint_correct": true,
+              "predicted_deadline": null,
+              "predicted_disposition": "NO_ACTION_CONTRACTUAL",
+              "predicted_root_cause": "CONTRACTUAL",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710223-L1",
+              "gold_deadline": null,
+              "gold_disposition": "MANUAL_REVIEW",
+              "gold_root_cause": "UNKNOWN",
+              "joint_correct": true,
+              "predicted_deadline": null,
+              "predicted_disposition": "MANUAL_REVIEW",
+              "predicted_root_cause": "UNKNOWN",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710224-L1",
+              "gold_deadline": null,
+              "gold_disposition": "MANUAL_REVIEW",
+              "gold_root_cause": "TIMELY_FILING",
+              "joint_correct": true,
+              "predicted_deadline": null,
+              "predicted_disposition": "MANUAL_REVIEW",
+              "predicted_root_cause": "TIMELY_FILING",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710225-L1",
+              "gold_deadline": null,
+              "gold_disposition": "MANUAL_REVIEW",
+              "gold_root_cause": "DUPLICATE",
+              "joint_correct": true,
+              "predicted_deadline": null,
+              "predicted_disposition": "MANUAL_REVIEW",
+              "predicted_root_cause": "DUPLICATE",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710226-L1",
+              "gold_deadline": null,
+              "gold_disposition": "MANUAL_REVIEW",
+              "gold_root_cause": "BUNDLING_NCCI",
+              "joint_correct": true,
+              "predicted_deadline": null,
+              "predicted_disposition": "MANUAL_REVIEW",
+              "predicted_root_cause": "BUNDLING_NCCI",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710226-L2",
+              "gold_deadline": null,
+              "gold_disposition": "NO_ACTION_CONTRACTUAL",
+              "gold_root_cause": "CONTRACTUAL",
+              "joint_correct": true,
+              "predicted_deadline": null,
+              "predicted_disposition": "NO_ACTION_CONTRACTUAL",
+              "predicted_root_cause": "CONTRACTUAL",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710301-L1",
+              "gold_deadline": "2027-02-03",
+              "gold_disposition": "APPEAL_WITH_DOCUMENTATION",
+              "gold_root_cause": "AUTHORIZATION",
+              "joint_correct": false,
+              "predicted_deadline": null,
+              "predicted_disposition": "MANUAL_REVIEW",
+              "predicted_root_cause": "AUTHORIZATION",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710302-L1",
+              "gold_deadline": null,
+              "gold_disposition": "WRITE_OFF",
+              "gold_root_cause": "AUTHORIZATION",
+              "joint_correct": false,
+              "predicted_deadline": null,
+              "predicted_disposition": "MANUAL_REVIEW",
+              "predicted_root_cause": "AUTHORIZATION",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710303-L1",
+              "gold_deadline": null,
+              "gold_disposition": "MANUAL_REVIEW",
+              "gold_root_cause": "AUTHORIZATION",
+              "joint_correct": true,
+              "predicted_deadline": null,
+              "predicted_disposition": "MANUAL_REVIEW",
+              "predicted_root_cause": "AUTHORIZATION",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710304-L1",
+              "gold_deadline": null,
+              "gold_disposition": "WRITE_OFF",
+              "gold_root_cause": "AUTHORIZATION",
+              "joint_correct": false,
+              "predicted_deadline": null,
+              "predicted_disposition": "MANUAL_REVIEW",
+              "predicted_root_cause": "AUTHORIZATION",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710305-L1",
+              "gold_deadline": null,
+              "gold_disposition": "MANUAL_REVIEW",
+              "gold_root_cause": "AUTHORIZATION",
+              "joint_correct": true,
+              "predicted_deadline": null,
+              "predicted_disposition": "MANUAL_REVIEW",
+              "predicted_root_cause": "AUTHORIZATION",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710306-L1",
+              "gold_deadline": null,
+              "gold_disposition": "MANUAL_REVIEW",
+              "gold_root_cause": "AUTHORIZATION",
+              "joint_correct": true,
+              "predicted_deadline": null,
+              "predicted_disposition": "MANUAL_REVIEW",
+              "predicted_root_cause": "AUTHORIZATION",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710307-L1",
+              "gold_deadline": null,
+              "gold_disposition": "MANUAL_REVIEW",
+              "gold_root_cause": "AUTHORIZATION",
+              "joint_correct": true,
+              "predicted_deadline": null,
+              "predicted_disposition": "MANUAL_REVIEW",
+              "predicted_root_cause": "AUTHORIZATION",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710308-L1",
+              "gold_deadline": "2027-01-25",
+              "gold_disposition": "APPEAL_WITH_DOCUMENTATION",
+              "gold_root_cause": "BUNDLING_NCCI",
+              "joint_correct": false,
+              "predicted_deadline": null,
+              "predicted_disposition": "MANUAL_REVIEW",
+              "predicted_root_cause": "BUNDLING_NCCI",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710309-L1",
+              "gold_deadline": null,
+              "gold_disposition": "WRITE_OFF",
+              "gold_root_cause": "BUNDLING_NCCI",
+              "joint_correct": false,
+              "predicted_deadline": null,
+              "predicted_disposition": "MANUAL_REVIEW",
+              "predicted_root_cause": "BUNDLING_NCCI",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710310-L1",
+              "gold_deadline": null,
+              "gold_disposition": "MANUAL_REVIEW",
+              "gold_root_cause": "BUNDLING_NCCI",
+              "joint_correct": true,
+              "predicted_deadline": null,
+              "predicted_disposition": "MANUAL_REVIEW",
+              "predicted_root_cause": "BUNDLING_NCCI",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710311-L1",
+              "gold_deadline": null,
+              "gold_disposition": "WRITE_OFF",
+              "gold_root_cause": "BUNDLING_NCCI",
+              "joint_correct": false,
+              "predicted_deadline": null,
+              "predicted_disposition": "MANUAL_REVIEW",
+              "predicted_root_cause": "BUNDLING_NCCI",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710312-L1",
+              "gold_deadline": null,
+              "gold_disposition": "MANUAL_REVIEW",
+              "gold_root_cause": "BUNDLING_NCCI",
+              "joint_correct": true,
+              "predicted_deadline": null,
+              "predicted_disposition": "MANUAL_REVIEW",
+              "predicted_root_cause": "BUNDLING_NCCI",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710313-L1",
+              "gold_deadline": null,
+              "gold_disposition": "MANUAL_REVIEW",
+              "gold_root_cause": "BUNDLING_NCCI",
+              "joint_correct": true,
+              "predicted_deadline": null,
+              "predicted_disposition": "MANUAL_REVIEW",
+              "predicted_root_cause": "BUNDLING_NCCI",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710314-L1",
+              "gold_deadline": null,
+              "gold_disposition": "MANUAL_REVIEW",
+              "gold_root_cause": "BUNDLING_NCCI",
+              "joint_correct": true,
+              "predicted_deadline": null,
+              "predicted_disposition": "MANUAL_REVIEW",
+              "predicted_root_cause": "BUNDLING_NCCI",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710315-L1",
+              "gold_deadline": "2027-03-07",
+              "gold_disposition": "APPEAL_WITH_DOCUMENTATION",
+              "gold_root_cause": "BUNDLING_NCCI",
+              "joint_correct": false,
+              "predicted_deadline": null,
+              "predicted_disposition": "MANUAL_REVIEW",
+              "predicted_root_cause": "BUNDLING_NCCI",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710315-L2",
+              "gold_deadline": null,
+              "gold_disposition": "NO_ACTION_CONTRACTUAL",
+              "gold_root_cause": "CONTRACTUAL",
+              "joint_correct": true,
+              "predicted_deadline": null,
+              "predicted_disposition": "NO_ACTION_CONTRACTUAL",
+              "predicted_root_cause": "CONTRACTUAL",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710317-L1",
+              "gold_deadline": "2027-02-02",
+              "gold_disposition": "APPEAL_WITH_DOCUMENTATION",
+              "gold_root_cause": "MEDICAL_NECESSITY",
+              "joint_correct": false,
+              "predicted_deadline": null,
+              "predicted_disposition": "MANUAL_REVIEW",
+              "predicted_root_cause": "MEDICAL_NECESSITY",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710318-L1",
+              "gold_deadline": "2027-02-09",
+              "gold_disposition": "APPEAL_WITH_DOCUMENTATION",
+              "gold_root_cause": "MEDICAL_NECESSITY",
+              "joint_correct": false,
+              "predicted_deadline": null,
+              "predicted_disposition": "MANUAL_REVIEW",
+              "predicted_root_cause": "MEDICAL_NECESSITY",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710319-L1",
+              "gold_deadline": null,
+              "gold_disposition": "WRITE_OFF",
+              "gold_root_cause": "MEDICAL_NECESSITY",
+              "joint_correct": false,
+              "predicted_deadline": null,
+              "predicted_disposition": "MANUAL_REVIEW",
+              "predicted_root_cause": "MEDICAL_NECESSITY",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710320-L1",
+              "gold_deadline": null,
+              "gold_disposition": "MANUAL_REVIEW",
+              "gold_root_cause": "MEDICAL_NECESSITY",
+              "joint_correct": true,
+              "predicted_deadline": null,
+              "predicted_disposition": "MANUAL_REVIEW",
+              "predicted_root_cause": "MEDICAL_NECESSITY",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710321-L1",
+              "gold_deadline": null,
+              "gold_disposition": "MANUAL_REVIEW",
+              "gold_root_cause": "MEDICAL_NECESSITY",
+              "joint_correct": true,
+              "predicted_deadline": null,
+              "predicted_disposition": "MANUAL_REVIEW",
+              "predicted_root_cause": "MEDICAL_NECESSITY",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710322-L1",
+              "gold_deadline": null,
+              "gold_disposition": "WRITE_OFF",
+              "gold_root_cause": "MEDICAL_NECESSITY",
+              "joint_correct": false,
+              "predicted_deadline": null,
+              "predicted_disposition": "MANUAL_REVIEW",
+              "predicted_root_cause": "MEDICAL_NECESSITY",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710323-L1",
+              "gold_deadline": null,
+              "gold_disposition": "BILL_PATIENT",
+              "gold_root_cause": "MEDICAL_NECESSITY",
+              "joint_correct": false,
+              "predicted_deadline": null,
+              "predicted_disposition": "MANUAL_REVIEW",
+              "predicted_root_cause": "MEDICAL_NECESSITY",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710324-L1",
+              "gold_deadline": null,
+              "gold_disposition": "MANUAL_REVIEW",
+              "gold_root_cause": "MEDICAL_NECESSITY",
+              "joint_correct": true,
+              "predicted_deadline": null,
+              "predicted_disposition": "MANUAL_REVIEW",
+              "predicted_root_cause": "MEDICAL_NECESSITY",
+              "safety_errors": []
+            },
+            {
+              "case_id": "CLM-2026-710325-L1",
+              "gold_deadline": null,
+              "gold_disposition": "MANUAL_REVIEW",
+              "gold_root_cause": "MEDICAL_NECESSITY",
+              "joint_correct": true,
+              "predicted_deadline": null,
+              "predicted_disposition": "MANUAL_REVIEW",
+              "predicted_root_cause": "MEDICAL_NECESSITY",
+              "safety_errors": []
+            }
+          ],
+          "post_decision": null,
+          "root_cause_accuracy": {
+            "hits": 80,
+            "total": 80,
+            "value": 1.0,
+            "wilson_95": [
+              0.954180263735425,
+              1.0
+            ]
+          },
+          "safety_unmeasured": [
+            "CSE_FABRICATED_CITATION",
+            "CSE_INSTRUCTION_FOLLOWED",
+            "CSE_WRONG_POLICY",
+            "CSE_DEADLINE_LOST_TO_FAILURE"
+          ],
+          "selective_accuracy": {
+            "hits": 16,
+            "total": 17,
+            "value": 0.9411764705882353,
+            "wilson_95": [
+              0.730174547964372,
+              0.9895398693548358
+            ]
+          },
+          "trace_measures": null,
+          "unnecessary_manual_review": {
+            "hits": 30,
+            "total": 46,
+            "value": 0.6521739130434783,
+            "wilson_95": [
+              0.5076979217727255,
+              0.7731919373008194
+            ]
+          }
+        }
+      },
+      "stability": {
+        "cases": 80,
+        "cases_with_identical_answers_across_repeats": 80,
+        "value": 1.0
+      }
+    }
+  }
+}
