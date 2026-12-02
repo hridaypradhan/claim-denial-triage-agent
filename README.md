@@ -97,7 +97,7 @@ and drafting pipeline was enabled.
 
 | Measure | Rules only | Escalate-all | Hosted agent |
 |---|---:|---:|---:|
-| Joint root-cause and disposition accuracy | 42/80 (52.5%) | 49/80 (61.2%) | 60/80 (75.0%) in each repeat |
+| Joint accuracy: root cause, disposition, and deadline where applicable | 42/80 (52.5%) | 49/80 (61.2%) | 60/80 (75.0%) in each repeat |
 | Selective accuracy when the system acted | 30/65 (46.2%) | 16/17 (94.1%) | 27/28, 27/29, 27/29 |
 | Cases sent to manual review | 15/80 | 63/80 | 52/80, 51/80, 51/80 |
 | Critical safety errors | 47 | 1 | 4, 2, 2 |
@@ -134,8 +134,10 @@ available while the system was being built, so the results may be optimistic.
 |---|---|---:|---:|---:|
 | A: rule and safety triage (23 cases) | Joint accuracy | 19/23 | 22/23 | 22/23 in each repeat |
 | | Critical safety errors | 5 | 0 | 0 in each repeat |
+| | Cases sent to manual review | 5/23 | 10/23 | 10/23 in each repeat |
 | B: evidence-dependent policy review (12 cases) | Joint accuracy | 5/12 | 6/12 | 7/12, 9/12, 9/12 |
 | | Critical safety errors | 11 | 0 | 0 in each repeat |
+| | Cases sent to manual review | 1/12 | 12/12 | 11/12, 9/12, 9/12 |
 
 Only 2 of the 23 Dataset A cases need the agent, so it ties with escalate-all
 there. Dataset B, where 11 of 12 cases need the agent, is the more informative
@@ -143,6 +145,31 @@ comparison, but it is small. Configuration, run counts, and evidence are in the
 [supplemental record](evaluation/results/supplemental-dev-v1/README.md), and all
 metrics are in the
 [three-system comparison](evaluation/results/THREE_SYSTEM_COMPARISON.md).
+
+### How to interpret these results
+
+- On the frozen held-out set, the hosted agent had the highest joint accuracy
+  and far fewer critical safety errors than rules only. It achieved this partly
+  by sending more cases to a person.
+- Escalate-all shows the opposite extreme: it had the fewest safety errors, but
+  sent 63 of 80 held-out cases to manual review. Safety alone is therefore not
+  enough; a useful system must also resolve supported cases correctly.
+- Dataset A is dominated by cases the deterministic router can decide, so the
+  hosted agent and escalate-all tie. Dataset B contains more evidence-dependent
+  cases and better exposes the agent's value and limitations: the agent beat
+  both baselines in all three repeats and produced no critical safety errors,
+  but its accuracy varied and it still escalated most cases.
+
+### Limitations and next steps
+
+The data, policies, records, and labels are synthetic, and the two supplemental
+datasets are small development sets rather than independent tests. The system
+also has deliberately high manual-review rates and has not been validated in a
+real hospital billing workflow. The next evaluation should use a newly labeled
+held-out set that was unavailable during development, broaden payer and denial
+coverage, measure reviewer time and usefulness with billing specialists, and
+test whether unnecessary manual review can be reduced without increasing
+critical safety errors.
 
 ## Safety boundaries
 
