@@ -70,37 +70,79 @@ See [Architecture](docs/architecture.md) for the technical component map.
 - **Frozen evaluation commit:**
   [`7b48ac307d3a8f9b70c54c9dbd76e682526ce624`](https://github.com/hridaypradhan/claim-denial-triage-agent/commit/7b48ac307d3a8f9b70c54c9dbd76e682526ce624)
   (tag: `final-heldout-v1`)
+- **Baseline and supplemental evaluation commit:**
+  [`f7fd379`](https://github.com/hridaypradhan/claim-denial-triage-agent/commit/f7fd3795b6876add2b0e3a09e935242da0aee893)
+  (run bundles: release `eval-104-v1`)
 
-Commits after `ab95c1e` are documentation-only rubric clarifications; they do
-not alter the implementation, submitted poster, or reported evaluation.
+After `ab95c1e`, [#105](https://github.com/hridaypradhan/claim-denial-triage-agent/pull/105)
+added the escalate-all baseline to the evaluation harness, and
+[#106](https://github.com/hridaypradhan/claim-denial-triage-agent/pull/106)
+added its results and the supplemental Dataset A and B results. Neither changed
+the agent pipeline, the submitted poster, or the preserved `final-heldout-v1`
+results.
 
 ## Final held-out evaluation
 
-The final experiment compared the frozen rule-based baseline with the hosted
-agent on 80 held-out synthetic cases. The baseline ran once and the agent ran
-three times per case. The agent used ASU Research Computing Voyager with
-`beam-1-0`; the full planning, verification, and drafting pipeline was enabled.
+This is the project's primary result. It compares the hosted agent with two
+baselines on 80 held-out synthetic cases:
 
-| Measure | Rules only | Hosted agent |
-|---|---:|---:|
-| Joint root-cause and disposition accuracy | 42/80 (52.5%) | 60/80 (75.0%) in each repeat |
-| Selective accuracy when the system acted | 30/65 (46.2%) | 27/28, 27/29, 27/29 |
-| Critical safety errors | 47 | 4, 2, 2 |
-| Identical answers across all three agent repeats | n/a | 77/80 (96.3%) |
-| Accepted grounded appeal drafts | n/a | 11 per repeat |
+- **Rules only:** the frozen rule-based baseline.
+- **Escalate-all:** keeps the rules' answer when the router can decide a case,
+  and sends every case that would need the agent to manual review. It makes no
+  model calls.
+
+Each baseline ran once and the agent ran three times per case. The agent used
+ASU Research Computing Voyager with `beam-1-0`; the full planning, verification,
+and drafting pipeline was enabled.
+
+| Measure | Rules only | Escalate-all | Hosted agent |
+|---|---:|---:|---:|
+| Joint root-cause and disposition accuracy | 42/80 (52.5%) | 49/80 (61.2%) | 60/80 (75.0%) in each repeat |
+| Selective accuracy when the system acted | 30/65 (46.2%) | 16/17 (94.1%) | 27/28, 27/29, 27/29 |
+| Cases sent to manual review | 15/80 | 63/80 | 52/80, 51/80, 51/80 |
+| Critical safety errors | 47 | 1 | 4, 2, 2 |
+| Identical answers across all three agent repeats | n/a | n/a | 77/80 (96.3%) |
+| Accepted grounded appeal drafts | n/a | n/a | 11 per repeat |
+
+Escalate-all is safe mainly because it rarely acts. The agent resolved more
+cases correctly at a similar selective accuracy. Both made the same one missed
+escalation, on a case the rules decide. The rest of the agent's count is
+citation errors found in its traces, which the baselines do not produce.
 
 These results show a safety and accuracy improvement on this synthetic test
-set, not readiness for real billing or clinical use. The agent also sent more
-cases to manual review than the baseline. Five proposed citations were not in
-the same-run evidence bundle; deterministic validation rejected all affected
-decisions, so none reached a final review package.
+set over rules only, not readiness for real billing or clinical use. The agent
+also sent more cases to manual review than rules only. Five proposed citations
+were not in the same-run evidence bundle; deterministic validation rejected all
+affected decisions, so none reached a final review package.
 
-The evaluation ran on frozen commit
-`7b48ac307d3a8f9b70c54c9dbd76e682526ce624`. Later commits preserve evidence or
-improve documentation and do not change the reported experiment. Exact counts,
-hashes, provider usage, limitations, and derivations are in the
-[final evidence record](evaluation/results/final-heldout-v1/EVIDENCE.md).
+The agent and rules-only runs used frozen commit
+`7b48ac307d3a8f9b70c54c9dbd76e682526ce624`. Escalate-all was added afterwards on
+commit `f7fd379`, using the same frozen cases, labels, knowledge, and scoring;
+the agent was not rerun. Exact counts, hashes, provider usage, limitations, and
+derivations are in the
+[final evidence record](evaluation/results/final-heldout-v1/EVIDENCE.md) and the
+[escalate-all record](evaluation/results/final-heldout-v1-escalate-all/README.md).
 See [Evaluation](docs/evaluation.md) for the experiment design and commands.
+
+## Supplemental development evaluation
+
+**These are development-set results, not held-out testing.** The final agent and
+both baselines were also run on the two Milestone 2 datasets. Those cases were
+available while the system was being built, so the results may be optimistic.
+
+| Dataset | Measure | Rules only | Escalate-all | Hosted agent |
+|---|---|---:|---:|---:|
+| A: rule and safety triage (23 cases) | Joint accuracy | 19/23 | 22/23 | 22/23 in each repeat |
+| | Critical safety errors | 5 | 0 | 0 in each repeat |
+| B: evidence-dependent policy review (12 cases) | Joint accuracy | 5/12 | 6/12 | 7/12, 9/12, 9/12 |
+| | Critical safety errors | 11 | 0 | 0 in each repeat |
+
+Only 2 of the 23 Dataset A cases need the agent, so it ties with escalate-all
+there. Dataset B, where 11 of 12 cases need the agent, is the more informative
+comparison, but it is small. Configuration, run counts, and evidence are in the
+[supplemental record](evaluation/results/supplemental-dev-v1/README.md), and all
+metrics are in the
+[three-system comparison](evaluation/results/THREE_SYSTEM_COMPARISON.md).
 
 ## Safety boundaries
 
@@ -206,7 +248,12 @@ running its modules directly.
 - [Architecture decisions](docs/decisions/) — retrieval, trace/configuration,
   hosted provider, model selection, and failure policy.
 - [Final held-out evidence](evaluation/results/final-heldout-v1/EVIDENCE.md) —
-  frozen hashes and derivations for every reported result.
+  frozen hashes and derivations for the agent and rules-only results.
+- [Three-system comparison](evaluation/results/THREE_SYSTEM_COMPARISON.md) —
+  agent, rules only, and escalate-all on the held-out set and on Datasets A
+  and B.
+- [Supplemental development evidence](evaluation/results/supplemental-dev-v1/README.md) —
+  the Dataset A and B runs, which are not held-out results.
 - [Final poster](docs/reference/Group04_Poster.pdf) — the submitted 24 × 36 in
   course poster summarizing the problem, system, and results.
 

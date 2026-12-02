@@ -1,8 +1,10 @@
 # Evaluation
 
-The project has two separate evaluation stages. The development pilot verified
+The project has three separate evaluations. The development pilot verified
 integration with scripted responses. The frozen held-out experiment measured
-the selected hosted model. Results from the two stages must not be mixed.
+the selected hosted model and is the primary result. A supplemental development
+evaluation later ran the final system on the two pilot datasets. Results from
+the three must not be mixed.
 
 ## How the result files differ
 
@@ -77,6 +79,26 @@ failures were preserved and did not trigger tuning.
 
 The agent was more accurate and much safer on this test set, but also more
 conservative. The high manual-review rate is an important limitation.
+
+### Escalate-all baseline
+
+Escalate-all was added after the frozen run, on commit `f7fd379`. It keeps the
+deterministic result for rule-decidable cases and sends every agent-routed case
+to manual review, without any model call. It used the same frozen cases, labels,
+knowledge, and scoring, and scored 49/80 joint accuracy with one critical safety
+error. The preserved agent and rules-only runs were not changed. See the
+[escalate-all record](../evaluation/results/final-heldout-v1-escalate-all/README.md).
+
+## Supplemental development evaluation
+
+The final agent, rules only, and escalate-all were also run on Milestone 2
+Datasets A (23 cases) and B (12 cases). **These are development-set results, not
+held-out testing**, because the cases were available while the system was being
+built. The
+[supplemental record](../evaluation/results/supplemental-dev-v1/README.md) has
+the configuration, commands, run counts, and evidence. The
+[three-system comparison](../evaluation/results/THREE_SYSTEM_COMPARISON.md) has
+the full tables for the held-out set and for each dataset.
 
 ## Preserved evidence
 
