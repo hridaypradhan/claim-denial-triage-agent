@@ -10,3 +10,5 @@ datasets/held_out/**/*.json text eol=crlf
 datasets/labels/*.json text eol=crlf
 evaluation/results/final-heldout-v1/results.json -text
 evaluation/results/final-heldout-v1/experiment.json -text
+evaluation/results/final-heldout-v1-escalate-all/*.json -text
+evaluation/results/supplemental-dev-v1/*/*.json -text
