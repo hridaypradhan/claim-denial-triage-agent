@@ -424,3 +424,134 @@ class TraceSafetyReportTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+# --------------------------------------------------------------------------
+# Escalate-all baseline and per-plan systems (#104)
+# --------------------------------------------------------------------------
+
+from evaluation.final_experiment import DEFAULT_SYSTEMS, _plan_hash, _predict  # noqa: E402
+from evaluation.systems import ESCALATE_ALL, ESCALATE_ALL_REASON  # noqa: E402
+
+FROZEN_PLAN_SHA256 = "e0394310b9b39241234b910a18d74ebe59fb26fad777639af2b5c12b37fbea56"
+ESCALATE_PLAN = REPO_ROOT / "evaluation" / "final_heldout_escalate_all_plan.json"
+SUPPLEMENTAL_PLANS = {
+    "set_a": REPO_ROOT / "evaluation" / "supplemental_dev_set_a_plan.json",
+    "set_b": REPO_ROOT / "evaluation" / "supplemental_dev_set_b_plan.json",
+}
+FROZEN_SETTINGS = (
+    "knowledge_snapshot_id", "prompt_version", "agent_repetitions", "post_decision",
+    "drafter_request_timeout_seconds", "drafter_max_completion_tokens", "budgets", "candidate", "token_prices",
+)
+
+
+def never_called_factory(**_):
+    raise AssertionError("escalate-all must never build a model client")
+
+
+class PlanSystemsTests(unittest.TestCase):
+    def test_frozen_final_plan_keeps_its_hash_and_its_two_systems(self):
+        plan = load_plan(FINAL_PLAN)
+        self.assertIsNone(plan.systems)
+        self.assertEqual(plan.planned_systems, DEFAULT_SYSTEMS)
+        self.assertEqual(_plan_hash(plan), FROZEN_PLAN_SHA256)
+        recorded = json.loads(
+            (REPO_ROOT / "evaluation" / "results" / "final-heldout-v1" / "experiment.json").read_text(encoding="utf-8")
+        )
+        self.assertEqual(recorded["plan_sha256"], FROZEN_PLAN_SHA256)
+
+    def test_systems_must_be_known_unique_and_non_empty(self):
+        for bad in ([], ["no-such-system"], [BASELINE_V1, BASELINE_V1]):
+            with self.subTest(systems=bad), self.assertRaises(ValueError):
+                rehearsal_plan(systems=bad)
+
+    def test_only_the_hosted_agent_repeats(self):
+        plan = rehearsal_plan(systems=[HOSTED_AGENT, BASELINE_V1, ESCALATE_ALL])
+        self.assertEqual(plan.repeats(HOSTED_AGENT), (1, 2))
+        self.assertEqual(plan.repeats(BASELINE_V1), (1,))
+        self.assertEqual(plan.repeats(ESCALATE_ALL), (1,))
+
+    def test_held_out_escalate_all_plan_matches_the_frozen_plan(self):
+        frozen = json.loads(FINAL_PLAN.read_text(encoding="utf-8"))
+        plan = json.loads(ESCALATE_PLAN.read_text(encoding="utf-8"))
+        self.assertEqual(plan.pop("experiment_id"), "final-heldout-v1-escalate-all")
+        self.assertEqual(plan.pop("systems"), [BASELINE_V1, ESCALATE_ALL])
+        frozen.pop("experiment_id")
+        self.assertEqual(plan, frozen)
+        prepared = prepare_experiment(load_plan(ESCALATE_PLAN))
+        self.assertEqual(len(prepared.dataset.cases), 80)
+        self.assertEqual(prepared.dataset.split, "held_out")
+
+    def test_supplemental_plans_reuse_the_frozen_settings_on_development_sets(self):
+        frozen = json.loads(FINAL_PLAN.read_text(encoding="utf-8"))
+        for name, path in SUPPLEMENTAL_PLANS.items():
+            with self.subTest(dataset=name):
+                plan = load_plan(path)
+                self.assertEqual(plan.phase, "supplemental")
+                self.assertEqual(plan.planned_systems, (HOSTED_AGENT, BASELINE_V1, ESCALATE_ALL))
+                raw = json.loads(path.read_text(encoding="utf-8"))
+                for key in FROZEN_SETTINGS:
+                    self.assertEqual(raw.get(key), frozen.get(key), key)
+                prepared = prepare_experiment(plan)
+                self.assertEqual(prepared.dataset.split, "development")
+
+    def test_held_out_cases_refuse_a_supplemental_phase(self):
+        plan = rehearsal_plan(phase="supplemental", dataset_manifest="datasets/held_out/manifest.json")
+        with self.assertRaisesRegex(ExperimentError, "only by the final experiment"):
+            prepare_experiment(plan)
+
+
+class EscalateAllTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.prepared = prepare_experiment(rehearsal_plan(systems=[BASELINE_V1, ESCALATE_ALL]))
+        cls.as_of = date.fromisoformat(cls.prepared.dataset.as_of)
+
+    def test_runs_and_scores_without_live_confirmation_or_any_model_call(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            summary = run_experiment(self.prepared, output_root=root, code_commit="e", confirm_live=False,
+                                     client_factory=never_called_factory,
+                                     verifier_factory=never_called_factory, drafting_factory=never_called_factory)
+            cases = len(self.prepared.dataset.cases)
+            self.assertEqual((summary["completed_runs"], summary["failed_runs"]), (2 * cases, 0))
+            results = score_experiment(self.prepared, output_root=root)
+            self.assertEqual(list(results["systems"]), [BASELINE_V1, ESCALATE_ALL])
+            escalate = results["systems"][ESCALATE_ALL]
+            self.assertEqual(set(escalate["repeats"]), {"repeat-1"})
+            self.assertEqual(escalate["operations"]["model_calls"], 0)
+            self.assertEqual(escalate["operations"]["input_tokens"], 0)
+            self.assertEqual(escalate["repeats"]["repeat-1"]["joint_accuracy"]["total"], cases)
+
+    def test_keeps_rule_decisions_and_escalates_every_agent_case(self):
+        store_root = self.prepared.knowledge_root
+        from claim_agent.tools.knowledge_store import KnowledgeStore
+
+        store = KnowledgeStore(store_root)
+        plan = self.prepared.plan
+        agent_cases = 0
+        for case in self.prepared.dataset.cases:
+            escalated, post = _predict(ESCALATE_ALL, case, self.as_of, plan, store, never_called_factory,
+                                       "run-e", 1, "commit", never_called_factory, never_called_factory)
+            self.assertIsNone(post)
+            self.assertEqual(escalated.output_package.run_id, "run-e")
+            if prepare_evaluation_case(case, self.as_of).requires_agent:
+                agent_cases += 1
+                self.assertEqual(escalated.disposition, "MANUAL_REVIEW")
+                self.assertEqual(escalated.details["agent_terminal_reason"], ESCALATE_ALL_REASON)
+            else:
+                # The hosted agent's deterministic route for the same case: no
+                # model call there either, so the two must agree exactly.
+                routed, _ = _predict(HOSTED_AGENT, case, self.as_of, plan, store, never_called_factory,
+                                     "run-e", 1, "commit", never_called_factory, never_called_factory)
+                self.assertEqual(
+                    (escalated.disposition, escalated.root_cause, escalated.deadline),
+                    (routed.disposition, routed.root_cause, routed.deadline),
+                )
+        self.assertGreater(agent_cases, 0)
+
+    def test_a_system_outside_the_plan_is_refused(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaisesRegex(ExperimentError, "not in this plan"):
+                run_experiment(self.prepared, output_root=Path(tmp), code_commit="e", confirm_live=True,
+                               systems=(HOSTED_AGENT,), client_factory=never_called_factory)

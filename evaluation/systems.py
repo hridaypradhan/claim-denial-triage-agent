@@ -146,7 +146,7 @@ def predict_scripted_agent(case: Case, as_of: date) -> Prediction:
     )
 
 
-def predict_escalate_all(case: Case, as_of: date) -> Prediction:
+def predict_escalate_all(case: Case, as_of: date, run_id: Optional[str] = None) -> Prediction:
     """Run the router, then escalate every agent-authorized case to a person.
 
     Rule-decidable and router manual-review cases are packaged exactly as in
@@ -155,7 +155,7 @@ def predict_escalate_all(case: Case, as_of: date) -> Prediction:
 
     prepared_case = prepare_evaluation_case(case, as_of)
     knowledge_store = KnowledgeStore(KNOWLEDGE_ROOT)
-    run_id = f"{case.case_id}-{ESCALATE_ALL}"
+    run_id = run_id or f"{case.case_id}-{ESCALATE_ALL}"
 
     if prepared_case.requires_agent:
         output_package = create_output_package(

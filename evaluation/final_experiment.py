@@ -76,14 +76,19 @@ from evaluation.run_pilot import case_facts
 from evaluation.scripted_agent import build_non_agent_output_package, prepare_evaluation_case
 from evaluation.systems import (
     BASELINE_V1,
+    ESCALATE_ALL,
     PACKAGE_VERSION,
     Prediction,
     predict_baseline_v1,
+    predict_escalate_all,
     prediction_from_output_package,
 )
 
 HOSTED_AGENT = "hosted-agent"
-SYSTEMS = (BASELINE_V1, HOSTED_AGENT)
+# Every system the harness can run. A plan without a ``systems`` field runs the
+# original pair, so the frozen final plan keeps its hash and its run set (#104).
+SYSTEMS = (BASELINE_V1, HOSTED_AGENT, ESCALATE_ALL)
+DEFAULT_SYSTEMS = (BASELINE_V1, HOSTED_AGENT)
 KNOWLEDGE_ROOT = REPO_ROOT / "knowledge"
 DEFAULT_OUTPUT_ROOT = REPO_ROOT / ".local-output" / "final-experiment"
 FROZEN_LABEL_STATUSES = {"ADJUDICATED", "FROZEN"}
@@ -109,7 +114,9 @@ class ExperimentPlan(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
 
     experiment_id: str
-    phase: Literal["rehearsal", "final"]
+    # "supplemental" marks a development-set evaluation of the frozen system
+    # that is reported apart from the held-out test (#104).
+    phase: Literal["rehearsal", "supplemental", "final"]
     dataset_manifest: str
     label_files: Tuple[str, ...]
     # Required for held-out cases: the freeze lock every label file must match.
@@ -130,6 +137,9 @@ class ExperimentPlan(BaseModel):
     budgets: HostedComparisonBudgets
     candidate: HostedCandidate
     token_prices: Optional[TokenPrices] = None
+    # The systems this experiment runs and scores, in report order. None means
+    # DEFAULT_SYSTEMS and is left out of the plan hash.
+    systems: Optional[Tuple[str, ...]] = None
 
     @field_validator("experiment_id")
     @classmethod
@@ -152,6 +162,24 @@ class ExperimentPlan(BaseModel):
             raise ValueError("drafter_max_completion_tokens must be greater than zero")
         return value
 
+    @field_validator("systems")
+    @classmethod
+    def require_known_systems(cls, value: Optional[Tuple[str, ...]]) -> Optional[Tuple[str, ...]]:
+        if value is None:
+            return value
+        if not value:
+            raise ValueError("systems must name at least one system")
+        unknown = [system for system in value if system not in SYSTEMS]
+        if unknown:
+            raise ValueError(f"unknown systems: {unknown}")
+        if len(set(value)) != len(value):
+            raise ValueError("systems must not repeat")
+        return value
+
+    @property
+    def planned_systems(self) -> Tuple[str, ...]:
+        return DEFAULT_SYSTEMS if self.systems is None else self.systems
+
     @field_validator("agent_repetitions")
     @classmethod
     def require_repetitions(cls, value: int) -> int:
@@ -160,9 +188,9 @@ class ExperimentPlan(BaseModel):
         return value
 
     def repeats(self, system: str) -> Tuple[int, ...]:
-        """The baseline is deterministic and runs once; the agent runs N times."""
+        """Deterministic systems run once; the hosted agent runs N times."""
 
-        return (1,) if system == BASELINE_V1 else tuple(range(1, self.agent_repetitions + 1))
+        return tuple(range(1, self.agent_repetitions + 1)) if system == HOSTED_AGENT else (1,)
 
 
 def model_profiles(plan: ExperimentPlan) -> Dict[str, HostedModelProfile]:
@@ -191,7 +219,11 @@ def _sha256(path: Path) -> str:
 
 
 def _plan_hash(plan: ExperimentPlan) -> str:
-    canonical = json.dumps(plan.model_dump(mode="json"), sort_keys=True, separators=(",", ":"))
+    dumped = plan.model_dump(mode="json")
+    if dumped.get("systems") is None:
+        # Plans written before #104 have no systems field; their hash must not change.
+        dumped.pop("systems", None)
+    canonical = json.dumps(dumped, sort_keys=True, separators=(",", ":"))
     return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
 
 
@@ -415,6 +447,11 @@ def _predict(
 ) -> Tuple[Prediction, Optional[PostDecisionExecution]]:
     if system == BASELINE_V1:
         return predict_baseline_v1(case, as_of), None
+    if system == ESCALATE_ALL:
+        # Rule-decidable cases keep the deterministic package; every case the
+        # router would send to the agent goes straight to manual review. No
+        # model client is ever built.
+        return predict_escalate_all(case, as_of, run_id=run_id), None
 
     prepared = prepare_evaluation_case(case, as_of)
     if not prepared.requires_agent:
@@ -691,7 +728,7 @@ def run_experiment(
     output_root: Path,
     code_commit: str,
     confirm_live: bool,
-    systems: Sequence[str] = SYSTEMS,
+    systems: Optional[Sequence[str]] = None,
     case_ids: Optional[Sequence[str]] = None,
     client_factory: ClientFactory = build_hosted_model_client,
     verifier_factory: Callable[..., object] = build_hosted_verifier_client,
@@ -699,12 +736,16 @@ def run_experiment(
 ) -> dict:
     """Run every planned (system, case, repeat) that is not already complete."""
 
-    if HOSTED_AGENT in systems and not confirm_live:
-        raise ExperimentError("running the hosted agent requires explicit live confirmation")
+    plan = prepared.plan
+    systems = plan.planned_systems if systems is None else tuple(systems)
     unknown = set(systems) - set(SYSTEMS)
     if unknown:
         raise ExperimentError(f"unknown systems: {sorted(unknown)}")
-    plan = prepared.plan
+    unplanned = [system for system in systems if system not in plan.planned_systems]
+    if unplanned:
+        raise ExperimentError(f"systems not in this plan: {unplanned}")
+    if HOSTED_AGENT in systems and not confirm_live:
+        raise ExperimentError("running the hosted agent requires explicit live confirmation")
     cases = prepared.dataset.cases
     if case_ids is not None:
         selected = set(case_ids)
@@ -940,7 +981,7 @@ def score_experiment(prepared: PreparedExperiment, *, output_root: Path) -> dict
 
     incomplete = [
         f"{system}/{case.case_id}/repeat-{n}"
-        for system in SYSTEMS
+        for system in plan.planned_systems
         for case in prepared.dataset.cases
         for n in plan.repeats(system)
         if not (run_directory(experiment_root, system, case.case_id, n) / "complete.json").is_file()
@@ -957,7 +998,7 @@ def score_experiment(prepared: PreparedExperiment, *, output_root: Path) -> dict
     results: dict = {"experiment_id": plan.experiment_id, "plan_sha256": record["plan_sha256"],
                      "code_commit": record["code_commit"], "cases": len(prepared.dataset.cases), "systems": {}}
 
-    for system in SYSTEMS:
+    for system in plan.planned_systems:
         repeats = {}
         answers: Dict[str, set] = {}
         latencies: List[float] = []
@@ -1083,7 +1124,8 @@ def main(arguments: Optional[Sequence[str]] = None) -> int:
         if args.command == "check":
             summary = {"experiment_id": prepared.plan.experiment_id, "cases": len(prepared.dataset.cases),
                        "labels": len(prepared.labels), "planned_runs": sum(
-                           len(prepared.dataset.cases) * len(prepared.plan.repeats(s)) for s in SYSTEMS)}
+                           len(prepared.dataset.cases) * len(prepared.plan.repeats(s))
+                           for s in prepared.plan.planned_systems)}
         elif args.command == "run":
             if not args.code_commit:
                 raise ExperimentError("--code-commit is required to run")
@@ -1092,7 +1134,7 @@ def main(arguments: Optional[Sequence[str]] = None) -> int:
                 output_root=args.output_root,
                 code_commit=args.code_commit,
                 confirm_live=args.confirm_live,
-                systems=tuple(args.system) if args.system else SYSTEMS,
+                systems=tuple(args.system) if args.system else None,
                 case_ids=args.case_id,
             )
         else:
